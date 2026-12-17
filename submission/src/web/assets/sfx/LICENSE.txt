@@ -1,0 +1,6 @@
+本目录音效来自 Kenney.nl（www.kenney.nl）音效包，授权为 Creative Commons Zero (CC0) 公有领域：
+  flip.mp3      ← Casino Audio / card-place-2.ogg
+  miss_tap.mp3  ← Impact Sounds / impactWood_light_002.ogg
+  miss_tag.mp3  ← Casino Audio / card-place-3.ogg
+处理：裁去开头静音、80 Hz 高通、峰值归一、30 ms 淡出，转 MP3 128 kbps。
+其余音效由 play.html 内的 WebAudio 实时合成，无音频文件。

@@ -1,0 +1,21 @@
+{
+  "task_id": "M02",
+  "input_text": "G07 新加坡导购测试正在进行中，现在把每人基础参与机会从 1 次改为 2 次。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:16:11+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"intent\": \"modify\",\n  \"set\": [\n    {\n      \"path\": \"limits.per_user_draws\",\n      \"value\": 2\n    }\n  ],\n  \"add\": [],\n  \"target_site\": null,\n  \"currency\": null,\n  \"locales\": null,\n  \"start_date\": null,\n  \"end_date\": null,\n  \"timezone\": null,\n  \"festival\": null,\n  \"copy_request\": null,\n  \"problems\": [],\n  \"questions\": []\n}",
+      "purpose": "modify"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "modified",
+  "output_file": "eval_outputs/M02.json",
+  "output_sha256": "57db705dcc900c10f6ec87d50e12dbfa1eac15f61da802d13a8f824b2b65afcd"
+}

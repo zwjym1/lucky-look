@@ -1,0 +1,37 @@
+{
+  "task_id": "M03",
+  "input_text": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:16:12+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"intent\": \"reuse\",\n  \"set\": [],\n  \"add\": [],\n  \"target_site\": \"SA\",\n  \"currency\": \"SAR\",\n  \"locales\": [\"ar\", \"en\"],\n  \"start_date\": null,\n  \"end_date\": null,\n  \"timezone\": null,\n  \"festival\": null,\n  \"copy_request\": null,\n  \"problems\": [],\n  \"questions\": []\n}",
+      "purpose": "modify"
+    },
+    {
+      "called_at": "2026-12-08T21:16:14+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"اللوك المحظوظ\",\n      \"subtitle\": \"اسحب وسماً، نسّق إطلالتك، ودع أصدقاءك يصوّتون\",\n      \"cta\": \"اسحب\",\n      \"share_text\": \"أجهّز إطلالتي لآخر العام — صوّتوا لأي لوك تفضّلون!\",\n      \"rules\": \"تُقام من 2026-11-20 00:00 إلى 2026-12-05 23:59 (بتوقيت آسيا/الرياض).\\n3 محاولات لكل شخص طوال الفعالية؛ وبحد أقصى جائزة واحدة لكل شخص.\\nالفئة 1: قسيمة بقيمة SAR 50 — 300 إجمالًا، 1.00% لكل محاولة.\\nالفئة 2: قسيمة بقيمة SAR 15 — 1500 إجمالًا، 5.00% لكل محاولة.\\nالفئة 3: شحن مجاني — 6000 إجمالًا، 20.00% لكل محاولة.\\nالفئة 4: 100 نقطة — 9000 إجمالًا، 30.00% لكل محاولة.\\nبدون جائزة: 44.00%. إذا نفدت إحدى الفئات، تصبح النتيجة «بدون جائزة» — ولا تُحوَّل أبدًا إلى فئة أخرى.\"\n    },\n    \"en\": {\n      \"title\": \"Lucky Look\",\n      \"subtitle\": \"Draw a tag, style your outfit, let friends vote\",\n      \"cta\": \"Draw\",\n      \"share_text\": \"I'm putting together my year-end look — come vote for your favourite!\",\n      \"rules\": \"Runs 2026-11-20 00:00 – 2026-12-05 23:59 (Asia/Riyadh).\\n3 tries per person for the whole event; up to 1 prize per person.\\nTier 1: SAR 50 coupon — 300 in total, 1.00% per try.\\nTier 2: SAR 15 coupon — 1500 in total, 5.00% per try.\\nTier 3: Free shipping — 6000 in total, 20.00% per try.\\nTier 4: 100 points — 9000 in total, 30.00% per try.\\nNo prize: 44.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"لا وسام هذه المرة — لكن إطلالتك القادمة قد تكون الأجمل. جرّب مرة أخرى!\",\n    \"en\": \"No tag this time — your next look could be the loveliest one yet. Give it another go!\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"ar\": \"قسيمة بقيمة SAR 50\",\n      \"en\": \"SAR 50 coupon\"\n    },\n    \"T2_COUPON_15\": {\n      \"ar\": \"قسيمة بقيمة SAR 15\",\n      \"en\": \"SAR 15 coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive-minimal modern-fashion year-end-glow\",\n    \"primary\": \"#D8B45A\",\n    \"secondary\": \"#2A4A6B\",\n    \"background\": \"#0E1524\",\n    \"text\": \"#FFFFFF\",\n    \"motifs\": [\"sparkles\", \"ribbon\", \"soft-confetti\", \"geometric-lights\"]\n  }\n}",
+      "purpose": "copy"
+    },
+    {
+      "called_at": "2026-12-08T21:16:25+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"لوك الحظّ\",\n      \"subtitle\": \"اسحب بطاقة الجائزة، ونسّق إطلالتك، ودع أصدقاءك يصوّتون لأجمل لوك\",\n      \"cta\": \"اسحب بطاقة\",\n      \"share_text\": \"صوّتوا للوك المفضّل عندكم!\",\n      \"rules\": \"يسري من 2026-11-20 00:00 إلى 2026-12-05 23:59 (توقيت آسيا/الرياض).\\n3 محاولات لكل شخص طوال الفعالية؛ بحد أقصى جائزة واحدة لكل شخص.\\nالفئة 1: قسيمة بقيمة SAR 50 — 300 إجمالًا، 1.00% لكل محاولة.\\nالفئة 2: قسيمة بقيمة SAR 15 — 1500 إجمالًا، 5.00% لكل محاولة.\\nالفئة 3: شحن مجاني — 6000 إجمالًا، 20.00% لكل محاولة.\\nالفئة 4: 100 نقطة — 9000 إجمالًا، 30.00% لكل محاولة.\\nبدون جائزة: 44.00%. إذا نفدت إحدى الفئات، تصبح النتيجة «بدون جائزة» — ولا تتحول أبدًا إلى فئة أخرى.\"\n    },\n    \"en\": {\n      \"title\": \"Lucky Look\",\n      \"subtitle\": \"Draw a prize tag, style your outfit, and let friends vote for their favourite look\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"Vote for your favourite look!\",\n      \"rules\": \"Runs 2026-11-20 00:00 – 2026-12-05 23:59 (Asia/Riyadh).\\n3 tries per person for the whole event; up to 1 prize per person.\\nTier 1: SAR 50 coupon — 300 in total, 1.00% per try.\\nTier 2: SAR 15 coupon — 1500 in total, 5.00% per try.\\nTier 3: Free shipping — 6000 in total, 20.00% per try.\\nTier 4: 100 points — 9000 in total, 30.00% per try.\\nNo prize: 44.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"لا بأس! إطلالتك القادمة قد تكون الأجمل — جرّب مجددًا أو شجّع أصدقاءك على التصويت.\",\n    \"en\": \"No prize this time — your next look could steal the show. Give it another go or cheer on your friends' votes.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"ar\": \"قسيمة بقيمة SAR 50\",\n      \"en\": \"SAR 50 coupon\"\n    },\n    \"T2_COUPON_15\": {\n      \"ar\": \"قسيمة بقيمة SAR 15\",\n      \"en\": \"SAR 15 coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"festive-minimal-geometric-warm\",\n    \"primary\": \"#C8A24A\",\n    \"secondary\": \"#2E7D74\",\n    \"background\": \"#0F1E24\",\n    \"text\": \"#FFFFFF\",\n    \"motifs\": [\n      \"confetti\",\n      \"ribbon-tag\",\n      \"sparkles\",\n      \"geometric-pattern\",\n      \"star-burst\"\n    ]\n  }\n}",
+      "purpose": "copy_retry"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "文案检查（已用模板替换）：copy.ar.rules 与规则原文的数字不一致"
+    ],
+    "cross_checks": [
+      "最小改动：原文案中不受这次修改影响的 9 项原样保留（copy.ar.title、copy.ar.subtitle、copy.ar.cta、copy.ar.share_text、no_prize.ar、copy.en.title、copy.en.subtitle、copy.en.share_text、no_prize.en）"
+    ]
+  },
+  "system_status": "reused",
+  "output_file": "eval_outputs/M03.json",
+  "output_sha256": "73ee0742b9e5f6b58ae9cbe35b8d8b8ca93467dadc1adfc4618ed7d161045fc6"
+}

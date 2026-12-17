@@ -1,0 +1,160 @@
+{
+  "task_id": "G08",
+  "input_text": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "mx_mystery_box_20260810",
+    "source_prompt": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
+    "gameplay": "mystery_box",
+    "region": "MX",
+    "locales": [
+      "es"
+    ],
+    "default_locale": "es",
+    "time_window": {
+      "start": "2026-08-10T00:00:00-06:00",
+      "end": "2026-08-20T23:59:59-06:00",
+      "timezone": "America/Mexico_City"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": 1,
+      "reset_period": "daily"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_100",
+        "probability": 0.016,
+        "stock_total": 150,
+        "reward": {
+          "type": "coupon",
+          "value": 100,
+          "currency": "MXN"
+        },
+        "i18n": {
+          "es": {
+            "name": "Cupón de MXN 100"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event.",
+          "es": "Añadido a tu monedero de cupones y aplicado al pagar durante la campaña."
+        }
+      },
+      {
+        "prize_id": "T2_COUPON_30",
+        "probability": 0.064,
+        "stock_total": 600,
+        "reward": {
+          "type": "coupon",
+          "value": 30,
+          "currency": "MXN"
+        },
+        "i18n": {
+          "es": {
+            "name": "Cupón de MXN 30"
+          }
+        },
+        "display": {
+          "color": "#C2185B"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event.",
+          "es": "Añadido a tu monedero de cupones y aplicado al pagar durante la campaña."
+        }
+      },
+      {
+        "prize_id": "T3_POINTS_200",
+        "probability": 0.32,
+        "stock_total": 3000,
+        "reward": {
+          "type": "points",
+          "value": 200
+        },
+        "i18n": {
+          "es": {
+            "name": "200 puntos"
+          }
+        },
+        "display": {
+          "color": "#0277BD"
+        },
+        "usage": {
+          "zh": "积分会在 24 小时内到账，可在结账时抵扣。",
+          "en": "Points arrive in your account within 24 hours and can be used at checkout.",
+          "es": "Los puntos llegan a tu cuenta en un plazo de 24 horas y puedes usarlos al pagar."
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "festival": "返校季",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "time_window.timezone",
+        "value": "America/Mexico_City",
+        "reason": "需求没写城市或时区，按站点默认时区 America/Mexico_City；该站点横跨多个时区，按站点默认时区切日"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.016 / 0.064 / 0.32",
+        "reason": "需求没有给中奖率，按各档库存占比分配，整体中奖率约 40%，各档预计在约 9375 次参与后同步发完"
+      }
+    ],
+    "copy": {
+      "es": {
+        "title": "Arma tu look de regreso a clases",
+        "subtitle": "Saca tu etiqueta, elige la pieza que más te guste y deja que tus amigos voten por su look favorito.",
+        "cta": "Sortear etiqueta",
+        "share_text": "Ya armé mi look para el regreso a clases. ¿Votas por el Look A o por el Look B?",
+        "rules": "Se realiza del 2026-08-10 00:00 al 2026-08-20 23:59 (America/Mexico_City).\n1 intento por persona por día (se reinicia a la medianoche, hora local); hasta 1 premio por persona.\nNivel 1: cupón de MXN 100 — 150 en total, 1.60% por intento.\nNivel 2: cupón de MXN 30 — 600 en total, 6.40% por intento.\nNivel 3: 200 puntos — 3000 en total, 32.00% por intento.\nSin premio: 60.00%. Si un nivel se agota, ese resultado pasa a 'sin premio' — nunca se traslada a otro nivel."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "es": {
+          "text": "Esta vez no salió etiqueta, pero tu estilo sigue intacto. Vuelve pronto y arma otro look."
+        }
+      }
+    },
+    "theme": {
+      "style": "playful editorial stationery clean grid",
+      "primary": "#1F6FEB",
+      "secondary": "#FFB020",
+      "background": "#F7F9FC",
+      "text": "#14213D",
+      "rtl": false,
+      "motifs": [
+        "notebook doodles",
+        "paper tags",
+        "pencil strokes",
+        "grid paper"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G08.json"
+}

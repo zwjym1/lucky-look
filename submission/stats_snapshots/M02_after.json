@@ -1,0 +1,21 @@
+{
+  "task_id": "M02",
+  "taken_at": "2026-12-08T21:17:26+08:00",
+  "stats": {
+    "activity_id": "sg_quiz_20261208",
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_30",
+        "stock_total": 200,
+        "issued": 6
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "stock_total": 1000,
+        "issued": 38
+      }
+    ],
+    "total_draws": 120,
+    "unique_users": 120
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "task_id": "G03",
+  "input_text": "给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "us_scratch_20261127",
+    "source_prompt": "给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。",
+    "gameplay": "scratch",
+    "region": "US",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-11-27T00:00:00-05:00",
+      "end": "2026-11-30T23:59:59-05:00",
+      "timezone": "America/New_York"
+    },
+    "limits": {
+      "per_user_draws": 2,
+      "per_user_wins": 1,
+      "reset_period": "daily"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_50",
+        "probability": 0.0154,
+        "stock_total": 100,
+        "reward": {
+          "type": "coupon",
+          "value": 50,
+          "currency": "USD"
+        },
+        "i18n": {
+          "en": {
+            "name": "USD 50 coupon"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event."
+        }
+      },
+      {
+        "prize_id": "T2_COUPON_10",
+        "probability": 0.0769,
+        "stock_total": 500,
+        "reward": {
+          "type": "coupon",
+          "value": 10,
+          "currency": "USD"
+        },
+        "i18n": {
+          "en": {
+            "name": "USD 10 coupon"
+          }
+        },
+        "display": {
+          "color": "#C2185B"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event."
+        }
+      },
+      {
+        "prize_id": "T3_FREESHIP",
+        "probability": 0.3077,
+        "stock_total": 2000,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping"
+          }
+        },
+        "display": {
+          "color": "#0277BD"
+        },
+        "usage": {
+          "zh": "免邮券已放入券包，下一单可用。",
+          "en": "A free-shipping voucher is in your wallet for your next order."
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "festival": "黑五",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "locales",
+        "value": "en",
+        "reason": "需求没有说明语言，按站点主语言 en 补全"
+      },
+      {
+        "path": "default_locale",
+        "value": "en",
+        "reason": "随语言补全一起确定"
+      },
+      {
+        "path": "tiers[*].reward",
+        "value": "50 USD 优惠券 / 10 USD 优惠券 / 免邮券",
+        "reason": "奖品内容按需求原文；需求没写哪档最高，档位先后由系统决定：按列出的顺序排（同类型面值从高到低）"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.0154 / 0.0769 / 0.3077",
+        "reason": "需求没有给中奖率，按各档库存占比分配，整体中奖率约 40%，各档预计在约 6500 次参与后同步发完"
+      }
+    ],
+    "copy": {
+      "en": {
+        "title": "Lucky Look",
+        "subtitle": "Reveal your tag, then pick one piece to build a look — friends vote Look A vs Look B.",
+        "cta": "Draw a tag",
+        "share_text": "I just built a look in Lucky Look — come vote for Look A or Look B!",
+        "rules": "Runs 2026-11-27 00:00 – 2026-11-30 23:59 (America/New_York).\n2 tries per person per day (resets at midnight local time); up to 1 prize per person.\nTier 1: USD 50 coupon — 100 in total, 1.54% per try.\nTier 2: USD 10 coupon — 500 in total, 7.69% per try.\nTier 3: Free shipping — 2000 in total, 30.77% per try.\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No tag this time — thanks for styling with us. Come back for another draw and another look."
+        }
+      }
+    },
+    "theme": {
+      "style": "bold-retail-night modern-editorial warm-contrast tag-led",
+      "primary": "#F2B705",
+      "secondary": "#E4572E",
+      "background": "#12100E",
+      "text": "#FFF8EC",
+      "rtl": false,
+      "motifs": [
+        "price tags",
+        "hangers",
+        "spotlight glow",
+        "confetti"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G03.json"
+}

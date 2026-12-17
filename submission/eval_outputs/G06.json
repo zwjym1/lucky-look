@@ -1,0 +1,121 @@
+{
+  "task_id": "G06",
+  "input_text": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "gb_assist_20261226",
+    "source_prompt": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+    "gameplay": "assist",
+    "region": "GB",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-12-26T00:00:00+00:00",
+      "end": "2026-12-31T23:59:59+00:00",
+      "timezone": "Europe/London"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": 1,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_20",
+        "probability": 0.4,
+        "stock_total": 400,
+        "reward": {
+          "type": "coupon",
+          "value": 20,
+          "currency": "GBP"
+        },
+        "i18n": {
+          "en": {
+            "name": "GBP 20 coupon"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event."
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "invite_required": 3
+    },
+    "festival": "新年倒计时",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "time_window.timezone",
+        "value": "Europe/London",
+        "reason": "需求没写城市或时区，按站点默认时区 Europe/London"
+      },
+      {
+        "path": "limits.per_user_wins",
+        "value": "1",
+        "reason": "需求没有说明中奖上限，默认整场最多中 1 次，控制奖品集中度"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.4",
+        "reason": "需求没有给中奖率，按各档库存占比分配，整体中奖率约 40%，各档预计在约 1000 次参与后同步发完"
+      }
+    ],
+    "copy": {
+      "en": {
+        "title": "Lucky Look: Midnight Styling",
+        "subtitle": "Draw a prize tag, style your pick, and share it for votes.",
+        "cta": "Draw a tag",
+        "share_text": "Come vote on my Lucky Look — pick your favourite!",
+        "rules": "Runs 2026-12-26 00:00 – 2026-12-31 23:59 (Europe/London).\n1 tries per person for the whole event; up to 1 prize per person.\nTier 1: GBP 20 coupon — 400 in total, 40.00% per try.\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No prize tag this time — your style moment still deserves a share. Keep creating!"
+        }
+      }
+    },
+    "theme": {
+      "style": "midnight-glam editorial-fashion countdown-sparkle soft-glow",
+      "primary": "#1B1033",
+      "secondary": "#E8B86D",
+      "background": "#0B0716",
+      "text": "#F7F1E8",
+      "rtl": false,
+      "motifs": [
+        "midnight gradient",
+        "champagne glow",
+        "runway lines",
+        "sparkling tag"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G06.json"
+}

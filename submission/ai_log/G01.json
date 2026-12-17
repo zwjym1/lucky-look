@@ -1,0 +1,35 @@
+{
+  "task_id": "G01",
+  "input_text": "给中东与北非站做一个年末大促幸运转盘，四档奖品从高到低依次是：50 美元券、15 美元券、免邮、100 积分，每人整场 3 次机会，最多中 1 次，活动 11 月 20 日至 12 月 5 日，阿拉伯语和英语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:14:29+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"MENA\"],\"festival\":\"年末大促\",\"gameplay\":\"wheel\",\"locales\":[\"ar\",\"en\"],\"default_locale\":null,\"start_date\":\"2026-11-20\",\"end_date\":\"2026-12-05\",\"start_time\":null,\"end_time\":null,\"timezone\":null,\"per_user_draws\":3,\"reset_period\":\"none\",\"per_user_wins\":1,\"tier_count\":4,\"tiers_order\":\"explicit\",\"tiers\":[{\"type\":\"coupon\",\"value\":50,\"currency\":\"USD\",\"stock\":null,\"probability\":null,\"text\":\"50 美元券\"},{\"type\":\"coupon\",\"value\":15,\"currency\":\"USD\",\"stock\":null,\"probability\":null,\"text\":\"15 美元券\"},{\"type\":\"free_shipping\",\"value\":1,\"currency\":null,\"stock\":null,\"probability\":null,\"text\":\"免邮\"},{\"type\":\"points\",\"value\":100,\"currency\":null,\"stock\":null,\"probability\":null,\"text\":\"100 积分\"}],\"gameplay_rules\":{},\"custom_rules\":{},\"style\":null,\"problems\":[],\"questions\":[]}",
+      "purpose": "parse"
+    },
+    {
+      "called_at": "2026-12-08T21:14:32+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"لوك الحظ\",\n      \"subtitle\": \"اكشف وسم جائزتك، ثم نسّق إطلالة يصوّت عليها أصدقاؤك.\",\n      \"cta\": \"اسحب وسمًا\",\n      \"share_text\": \"أجهّز إطلالتي في لوك الحظ — صوّتوا للإطلالة أ أو ب!\",\n      \"rules\": \"يسري من 2026-11-20 00:00 إلى 2026-12-05 23:59 (بتوقيت آسيا/الرياض).\\n3 محاولات لكل شخص طوال الحملة؛ وبحد أقصى جائزة واحدة لكل شخص.\\nالفئة 1: قسيمة بقيمة USD 50 — 300 إجمالًا، 1.00% لكل محاولة.\\nالفئة 2: قسيمة بقيمة USD 15 — 1500 إجمالًا، 5.00% لكل محاولة.\\nالفئة 3: شحن مجاني — 6000 إجمالًا، 20.00% لكل محاولة.\\nالفئة 4: 100 نقطة — 9000 إجمالًا، 30.00% لكل محاولة.\\nبدون جائزة: 44.00%. إذا نفدت إحدى الفئات تصبح نتيجتها «بدون جائزة» — ولا تتحول أبدًا إلى فئة أخرى.\"\n    },\n    \"en\": {\n      \"title\": \"Lucky Look\",\n      \"subtitle\": \"Reveal your prize tag, then style a look for your friends to vote on.\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"Building my Lucky Look — come vote for Look A or Look B!\",\n      \"rules\": \"Runs 2026-11-20 00:00 – 2026-12-05 23:59 (Asia/Riyadh).\\n3 tries per person for the whole event; up to 1 prize per person.\\nTier 1: USD 50 coupon — 300 in total, 1.00% per try.\\nTier 2: USD 15 coupon — 1500 in total, 5.00% per try.\\nTier 3: Free shipping — 6000 in total, 20.00% per try.\\nTier 4: 100 points — 9000 in total, 30.00% per try.\\nNo prize: 44.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"لا وسم هذه المرة — لكن إطلالتك القادمة تستحق التصويت، شاركها مع أصدقائك.\",\n    \"en\": \"No tag this time — but your next look still deserves a vote, so share it with your friends.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"ar\": \"قسيمة بقيمة USD 50\",\n      \"en\": \"USD 50 coupon\"\n    },\n    \"T2_COUPON_15\": {\n      \"ar\": \"قسيمة بقيمة USD 15\",\n      \"en\": \"USD 15 coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"warm-minimal, editorial, festive-modern, soft-geometric\",\n    \"primary\": \"#B03A2E\",\n    \"secondary\": \"#E0A94A\",\n    \"background\": \"#FFF6EC\",\n    \"text\": \"#2B1B12\",\n    \"motifs\": [\n      \"hanging prize tags\",\n      \"ribbon curves\",\n      \"sparkle dots\",\n      \"outfit silhouette lines\"\n    ]\n  }\n}",
+      "purpose": "copy"
+    },
+    {
+      "called_at": "2026-12-08T21:14:44+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"ar\": {\n      \"title\": \"إطلالتك على طريقتك\",\n      \"subtitle\": \"اسحب وسم الجائزة، ثم اختر واحدة من قطعتين لتنسيق إطلالتك — وأصدقاؤك يصوّتون للمفضّلة لديهم.\",\n      \"cta\": \"اسحب وسمًا\",\n      \"share_text\": \"إطلالتان وتصويت واحد — أخبروني أي تنسيق يفوز.\",\n      \"rules\": \"تُقام من 2026-11-20 00:00 حتى 2026-12-05 23:59 (بتوقيت آسيا/الرياض).\\n3 محاولات لكل شخص طوال الفعالية؛ وبحد أقصى جائزة واحدة لكل شخص.\\nالفئة 1: قسيمة بقيمة USD 50 — 300 إجمالًا، 1.00% لكل محاولة.\\nالفئة 2: قسيمة بقيمة USD 15 — 1500 إجمالًا، 5.00% لكل محاولة.\\nالفئة 3: شحن مجاني — 6000 إجمالًا، 20.00% لكل محاولة.\\nالفئة 4: 100 نقطة — 9000 إجمالًا، 30.00% لكل محاولة.\\nبلا جائزة: 44.00%. وإذا نفدت إحدى الفئات تصبح النتيجة «بلا جائزة» — ولا تتحول أبدًا إلى فئة أخرى.\"\n    },\n    \"en\": {\n      \"title\": \"Your look, your call\",\n      \"subtitle\": \"Draw a prize tag, then pick one of two pieces to build your outfit — friends vote for their favorite.\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"Two looks, one vote — tell me which outfit wins.\",\n      \"rules\": \"Runs 2026-11-20 00:00 – 2026-12-05 23:59 (Asia/Riyadh).\\n3 tries per person for the whole event; up to 1 prize per person.\\nTier 1: USD 50 coupon — 300 in total, 1.00% per try.\\nTier 2: USD 15 coupon — 1500 in total, 5.00% per try.\\nTier 3: Free shipping — 6000 in total, 20.00% per try.\\nTier 4: 100 points — 9000 in total, 30.00% per try.\\nNo prize: 44.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"ar\": \"لا بأس! جرّب إطلالة جديدة وشاركها مع أصدقائك — التصويت هو المتعة الحقيقية.\",\n    \"en\": \"No tag this time — your next look is still worth styling. Share it and see what friends vote for.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"ar\": \"قسيمة بقيمة USD 50\",\n      \"en\": \"USD 50 coupon\"\n    },\n    \"T2_COUPON_15\": {\n      \"ar\": \"قسيمة بقيمة USD 15\",\n      \"en\": \"USD 15 coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"ar\": \"شحن مجاني\",\n      \"en\": \"Free shipping\"\n    },\n    \"T4_POINTS_100\": {\n      \"ar\": \"100 نقطة\",\n      \"en\": \"100 points\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"modern-festive editorial minimal elegant\",\n    \"primary\": \"#1F6F6B\",\n    \"secondary\": \"#E8B04B\",\n    \"background\": \"#0E1F1F\",\n    \"text\": \"#FFFFFF\",\n    \"motifs\": [\"hanging price tags\", \"confetti\", \"sparkles\", \"ribbon curves\", \"geometric arches\"]\n  }\n}",
+      "purpose": "copy_retry"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "文案检查（已用模板替换）：copy.ar.rules 与规则原文的数字不一致"
+    ],
+    "cross_checks": []
+  },
+  "system_status": "generated",
+  "output_file": "eval_outputs/G01.json",
+  "output_sha256": "7d6daa6f67e197d4a77b37c74963a5169ffa875dde8853b997061c1df03d15c4"
+}

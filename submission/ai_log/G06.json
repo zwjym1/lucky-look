@@ -1,0 +1,27 @@
+{
+  "task_id": "G06",
+  "input_text": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:15:33+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"GB\"],\"festival\":\"新年倒计时\",\"gameplay\":\"assist\",\"locales\":[\"en\"],\"default_locale\":null,\"start_date\":\"2026-12-26\",\"end_date\":\"2026-12-31\",\"start_time\":null,\"end_time\":null,\"timezone\":null,\"per_user_draws\":1,\"reset_period\":\"none\",\"per_user_wins\":null,\"tier_count\":null,\"tiers_order\":\"listed\",\"tiers\":[{\"type\":\"coupon\",\"value\":20,\"currency\":\"GBP\",\"stock\":400,\"probability\":null,\"text\":\"20 英镑券共 400 张\"}],\"gameplay_rules\":{\"invite_required\":3},\"custom_rules\":{},\"style\":null,\"problems\":[],\"questions\":[]}",
+      "purpose": "parse"
+    },
+    {
+      "called_at": "2026-12-08T21:15:36+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"Lucky Look: Midnight Styling\",\n      \"subtitle\": \"Draw a prize tag, style your pick, and share it for votes.\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"Come vote on my Lucky Look — pick your favourite!\",\n      \"rules\": \"Runs 2026-12-26 00:00 – 2026-12-31 23:59 (Europe/London).\\n1 tries per person for the whole event; up to 1 prize per person.\\nTier 1: GBP 20 coupon — 400 in total, 40.00% per try.\\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No prize tag this time — your style moment still deserves a share. Keep creating!\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_20\": {\n      \"en\": \"GBP 20 coupon\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"midnight-glam editorial-fashion countdown-sparkle soft-glow\",\n    \"primary\": \"#1B1033\",\n    \"secondary\": \"#E8B86D\",\n    \"background\": \"#0B0716\",\n    \"text\": \"#F7F1E8\",\n    \"motifs\": [\n      \"midnight gradient\",\n      \"champagne glow\",\n      \"runway lines\",\n      \"sparkling tag\",\n      \"editorial silhouettes\"\n    ]\n  }\n}",
+      "purpose": "copy"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "generated",
+  "output_file": "eval_outputs/G06.json",
+  "output_sha256": "768d5ca802b770b0b65486cd9ef98d6e8923a28823f152586a51b846e457912f"
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "G08",
+  "input_text": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:15:55+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"MX\"],\"festival\":\"返校季\",\"gameplay\":\"mystery_box\",\"locales\":[\"es\"],\"default_locale\":null,\"start_date\":\"2026-08-10\",\"end_date\":\"2026-08-20\",\"start_time\":null,\"end_time\":null,\"timezone\":null,\"per_user_draws\":1,\"reset_period\":\"daily\",\"per_user_wins\":1,\"tier_count\":3,\"tiers_order\":\"explicit\",\"tiers\":[{\"type\":\"coupon\",\"value\":100,\"currency\":\"MXN\",\"stock\":150,\"probability\":null,\"text\":\"100 墨西哥比索券 150 张\"},{\"type\":\"coupon\",\"value\":30,\"currency\":\"MXN\",\"stock\":600,\"probability\":null,\"text\":\"30 比索券 600 张\"},{\"type\":\"points\",\"value\":200,\"currency\":null,\"stock\":3000,\"probability\":null,\"text\":\"积分 200 点共 3000 份\"}],\"gameplay_rules\":{},\"custom_rules\":{},\"style\":null,\"problems\":[],\"questions\":[]}",
+      "purpose": "parse"
+    },
+    {
+      "called_at": "2026-12-08T21:15:58+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n \"copy\": {\n  \"es\": {\n   \"title\": \"Arma tu look de regreso a clases\",\n   \"subtitle\": \"Saca tu etiqueta, elige la pieza que más te guste y deja que tus amigos voten por su look favorito.\",\n   \"cta\": \"Sortear etiqueta\",\n   \"share_text\": \"Ya armé mi look para el regreso a clases. ¿Votas por el Look A o por el Look B?\",\n   \"rules\": \"Se realiza del 2026-08-10 00:00 al 2026-08-20 23:59 (America/Mexico_City).\\n1 intento por persona por día (se reinicia a la medianoche, hora local); hasta 1 premio por persona.\\nNivel 1: cupón de MXN 100 — 150 en total, 1.60% por intento.\\nNivel 2: cupón de MXN 30 — 600 en total, 6.40% por intento.\\nNivel 3: 200 puntos — 3000 en total, 32.00% por intento.\\nSin premio: 60.00%. Si un nivel se agota, ese resultado pasa a 'sin premio' — nunca se traslada a otro nivel.\"\n  }\n },\n \"no_prize\": {\n  \"es\": \"Esta vez no salió etiqueta, pero tu estilo sigue intacto. Vuelve pronto y arma otro look.\"\n },\n \"tier_names\": {\n  \"T1_COUPON_100\": {\n   \"es\": \"Cupón de MXN 100\"\n  },\n  \"T2_COUPON_30\": {\n   \"es\": \"Cupón de MXN 30\"\n  },\n  \"T3_POINTS_200\": {\n   \"es\": \"200 puntos\"\n  }\n },\n \"theme\": {\n  \"style\": \"playful editorial stationery clean grid\",\n  \"primary\": \"#1F6FEB\",\n  \"secondary\": \"#FFB020\",\n  \"background\": \"#F7F9FC\",\n  \"text\": \"#14213D\",\n  \"motifs\": [\n   \"notebook doodles\",\n   \"paper tags\",\n   \"pencil strokes\",\n   \"grid paper\"\n  ]\n }\n}",
+      "purpose": "copy"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "generated",
+  "output_file": "eval_outputs/G08.json",
+  "output_sha256": "d648c2961ae3372e4a9d173b9316def2bbc1cd5d8cf076778b7a6e1e568bb2b3"
+}

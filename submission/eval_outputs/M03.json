@@ -1,0 +1,279 @@
+{
+  "task_id": "M03",
+  "input_text": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
+  "status": "reused",
+  "base_task": "G01",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "sa_wheel_20261120",
+    "source_prompt": "把 G01 的中东转盘复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。",
+    "gameplay": "wheel",
+    "region": "SA",
+    "locales": [
+      "ar",
+      "en"
+    ],
+    "default_locale": "ar",
+    "time_window": {
+      "start": "2026-11-20T00:00:00+03:00",
+      "end": "2026-12-05T23:59:59+03:00",
+      "timezone": "Asia/Riyadh"
+    },
+    "limits": {
+      "per_user_draws": 3,
+      "per_user_wins": 1,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_50",
+        "probability": 0.01,
+        "stock_total": 300,
+        "reward": {
+          "type": "coupon",
+          "value": 50,
+          "currency": "SAR"
+        },
+        "i18n": {
+          "ar": {
+            "name": "قسيمة بقيمة SAR 50"
+          },
+          "en": {
+            "name": "SAR 50 coupon"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event.",
+          "ar": "أُضيفت إلى محفظة القسائم، وتُطبَّق تلقائيًا عند الدفع خلال فترة الحملة."
+        }
+      },
+      {
+        "prize_id": "T2_COUPON_15",
+        "probability": 0.05,
+        "stock_total": 1500,
+        "reward": {
+          "type": "coupon",
+          "value": 15,
+          "currency": "SAR"
+        },
+        "i18n": {
+          "ar": {
+            "name": "قسيمة بقيمة SAR 15"
+          },
+          "en": {
+            "name": "SAR 15 coupon"
+          }
+        },
+        "display": {
+          "color": "#C2185B"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event.",
+          "ar": "أُضيفت إلى محفظة القسائم، وتُطبَّق تلقائيًا عند الدفع خلال فترة الحملة."
+        }
+      },
+      {
+        "prize_id": "T3_FREESHIP",
+        "probability": 0.2,
+        "stock_total": 6000,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "ar": {
+            "name": "شحن مجاني"
+          },
+          "en": {
+            "name": "Free shipping"
+          }
+        },
+        "display": {
+          "color": "#0277BD"
+        },
+        "usage": {
+          "zh": "免邮券已放入券包，下一单可用。",
+          "en": "A free-shipping voucher is in your wallet for your next order.",
+          "ar": "قسيمة الشحن المجاني في محفظتك لطلبك القادم."
+        }
+      },
+      {
+        "prize_id": "T4_POINTS_100",
+        "probability": 0.3,
+        "stock_total": 9000,
+        "reward": {
+          "type": "points",
+          "value": 100
+        },
+        "i18n": {
+          "ar": {
+            "name": "100 نقطة"
+          },
+          "en": {
+            "name": "100 points"
+          }
+        },
+        "display": {
+          "color": "#2E7D32"
+        },
+        "usage": {
+          "zh": "积分会在 24 小时内到账，可在结账时抵扣。",
+          "en": "Points arrive in your account within 24 hours and can be used at checkout.",
+          "ar": "تصل النقاط إلى حسابك خلال 24 ساعة، ويمكن استخدامها عند الدفع."
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "festival": "年末大促",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "default_locale",
+        "value": "ar",
+        "reason": "需求列了多种语言但没说默认哪种，按站点主语言补全"
+      },
+      {
+        "path": "time_window.timezone",
+        "value": "Asia/Riyadh",
+        "reason": "复用到 沙特阿拉伯站，时区按站点默认 Asia/Riyadh"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.01 / 0.05 / 0.2 / 0.3",
+        "reason": "需求没有给中奖率，按头奖稀缺、低档常见的阶梯补全，合计 0.56"
+      },
+      {
+        "path": "tiers[*].stock_total",
+        "value": "300 / 1500 / 6000 / 9000",
+        "reason": "需求没有给库存，按预计 10000 人参与、每人 3 次估算：库存 ≈ 中奖率 × 预计参与次数"
+      }
+    ],
+    "copy": {
+      "ar": {
+        "title": "إطلالتك على طريقتك",
+        "subtitle": "اسحب وسم الجائزة، ثم اختر واحدة من قطعتين لتنسيق إطلالتك — وأصدقاؤك يصوّتون للمفضّلة لديهم.",
+        "cta": "اسحب وسمًا",
+        "share_text": "إطلالتان وتصويت واحد — أخبروني أي تنسيق يفوز.",
+        "rules": "مدة الحملة: من 2026-11-20 00:00 إلى 2026-12-05 23:59 (بتوقيت Asia/Riyadh).\nعدد المحاولات: 3 لكل شخص طوال الحملة؛ الحد الأقصى للجوائز: 1 لكل شخص.\nالفئة 1: قسيمة خصم 50 SAR — الكمية الإجمالية 300، واحتمال الفوز 1.00% لكل محاولة.\nالفئة 2: قسيمة خصم 15 SAR — الكمية الإجمالية 1500، واحتمال الفوز 5.00% لكل محاولة.\nالفئة 3: شحن مجاني — الكمية الإجمالية 6000، واحتمال الفوز 20.00% لكل محاولة.\nالفئة 4: 100 نقطة — الكمية الإجمالية 9000، واحتمال الفوز 30.00% لكل محاولة.\nبلا جائزة: 44.00%. إذا نفدت إحدى الفئات تُحتسب النتيجة «بلا جائزة»، ولا تنتقل أبدًا إلى فئة أخرى."
+      },
+      "en": {
+        "title": "Your look, your call",
+        "subtitle": "Draw a prize tag, then pick one of two pieces to build your outfit — friends vote for their favorite.",
+        "cta": "Draw a tag",
+        "share_text": "Two looks, one vote — tell me which outfit wins.",
+        "rules": "Runs 2026-11-20 00:00 – 2026-12-05 23:59 (Asia/Riyadh).\n3 tries per person for the whole event; up to 1 prize per person.\nTier 1: SAR 50 coupon — 300 in total, 1.00% per try.\nTier 2: SAR 15 coupon — 1500 in total, 5.00% per try.\nTier 3: Free shipping — 6000 in total, 20.00% per try.\nTier 4: 100 points — 9000 in total, 30.00% per try.\nNo prize: 44.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "ar": {
+          "text": "لا بأس! جرّب إطلالة جديدة وشاركها مع أصدقائك — التصويت هو المتعة الحقيقية."
+        },
+        "en": {
+          "text": "No tag this time — your next look is still worth styling. Share it and see what friends vote for."
+        }
+      }
+    },
+    "theme": {
+      "style": "modern-festive editorial minimal elegant",
+      "primary": "#1F6F6B",
+      "secondary": "#E8B04B",
+      "background": "#0E1F1F",
+      "text": "#FFFFFF",
+      "rtl": true,
+      "motifs": [
+        "hanging price tags",
+        "confetti",
+        "sparkles",
+        "ribbon curves"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    },
+    "based_on": "mena_wheel_20261120"
+  },
+  "changes": [
+    {
+      "path": "activity_id",
+      "before": "mena_wheel_20261120",
+      "after": "sa_wheel_20261120"
+    },
+    {
+      "path": "region",
+      "before": "MENA",
+      "after": "SA"
+    },
+    {
+      "path": "tiers[0].reward.currency",
+      "before": "USD",
+      "after": "SAR"
+    },
+    {
+      "path": "tiers[0].i18n.ar.name",
+      "before": "قسيمة بقيمة USD 50",
+      "after": "قسيمة بقيمة SAR 50"
+    },
+    {
+      "path": "tiers[0].i18n.en.name",
+      "before": "USD 50 coupon",
+      "after": "SAR 50 coupon"
+    },
+    {
+      "path": "tiers[1].reward.currency",
+      "before": "USD",
+      "after": "SAR"
+    },
+    {
+      "path": "tiers[1].i18n.ar.name",
+      "before": "قسيمة بقيمة USD 15",
+      "after": "قسيمة بقيمة SAR 15"
+    },
+    {
+      "path": "tiers[1].i18n.en.name",
+      "before": "USD 15 coupon",
+      "after": "SAR 15 coupon"
+    },
+    {
+      "path": "assumptions[1].reason",
+      "before": "需求没写城市或时区，按站点默认时区 Asia/Riyadh；该站点横跨多个时区，按站点默认时区切日",
+      "after": "复用到 沙特阿拉伯站，时区按站点默认 Asia/Riyadh"
+    },
+    {
+      "path": "copy.ar.rules",
+      "before": "مدة الحملة: من 2026-11-20 00:00 إلى 2026-12-05 23:59 (بتوقيت Asia/Riyadh).\nعدد المحاولات: 3 لكل شخص طوال الحملة؛ الحد الأقصى للجوائز: 1 لكل شخص.\nالفئة 1: قسيمة خصم 50 USD — الكمية الإجمالية 300، واحتمال الفوز 1.00% لكل محاولة.\nالفئة 2: قسيمة خصم 15 USD — الكمية الإجمالية 1500، واحتمال الفوز 5.00% لكل محاولة.\nالفئة 3: شحن مجاني — الكمية الإجمالية 6000، واحتمال الفوز 20.00% لكل محاولة.\nالفئة 4: 100 نقطة — الكمية الإجمالية 9000، واحتمال الفوز 30.00% لكل محاولة.\nبلا جائزة: 44.00%. إذا نفدت إحدى الفئات تُحتسب النتيجة «بلا جائزة»، ولا تنتقل أبدًا إلى فئة أخرى.",
+      "after": "مدة الحملة: من 2026-11-20 00:00 إلى 2026-12-05 23:59 (بتوقيت Asia/Riyadh).\nعدد المحاولات: 3 لكل شخص طوال الحملة؛ الحد الأقصى للجوائز: 1 لكل شخص.\nالفئة 1: قسيمة خصم 50 SAR — الكمية الإجمالية 300، واحتمال الفوز 1.00% لكل محاولة.\nالفئة 2: قسيمة خصم 15 SAR — الكمية الإجمالية 1500، واحتمال الفوز 5.00% لكل محاولة.\nالفئة 3: شحن مجاني — الكمية الإجمالية 6000، واحتمال الفوز 20.00% لكل محاولة.\nالفئة 4: 100 نقطة — الكمية الإجمالية 9000، واحتمال الفوز 30.00% لكل محاولة.\nبلا جائزة: 44.00%. إذا نفدت إحدى الفئات تُحتسب النتيجة «بلا جائزة»، ولا تنتقل أبدًا إلى فئة أخرى."
+    },
+    {
+      "path": "copy.en.rules",
+      "before": "Runs 2026-11-20 00:00 – 2026-12-05 23:59 (Asia/Riyadh).\n3 tries per person for the whole event; up to 1 prize per person.\nTier 1: USD 50 coupon — 300 in total, 1.00% per try.\nTier 2: USD 15 coupon — 1500 in total, 5.00% per try.\nTier 3: Free shipping — 6000 in total, 20.00% per try.\nTier 4: 100 points — 9000 in total, 30.00% per try.\nNo prize: 44.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.",
+      "after": "Runs 2026-11-20 00:00 – 2026-12-05 23:59 (Asia/Riyadh).\n3 tries per person for the whole event; up to 1 prize per person.\nTier 1: SAR 50 coupon — 300 in total, 1.00% per try.\nTier 2: SAR 15 coupon — 1500 in total, 5.00% per try.\nTier 3: Free shipping — 6000 in total, 20.00% per try.\nTier 4: 100 points — 9000 in total, 30.00% per try.\nNo prize: 44.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+    },
+    {
+      "path": "based_on",
+      "before": null,
+      "after": "mena_wheel_20261120"
+    }
+  ],
+  "manual_edits": [],
+  "log_ref": "ai_log/M03.json"
+}

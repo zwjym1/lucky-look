@@ -1,0 +1,356 @@
+{
+  "generated_at": "2026-12-08T21:21:39+08:00",
+  "server": "http://127.0.0.1:8090",
+  "restored_activity_id": "us_yearend_luckylook_2026",
+  "items": [
+    {
+      "file": "CX-E01.png",
+      "item": "CX-E01",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "新用户首屏",
+      "checks": {
+        "draws_total": 0,
+        "steps": [
+          "Draw",
+          "Pick",
+          "Win"
+        ],
+        "top_prize": "USD 50 coupon",
+        "draw_enabled": true
+      }
+    },
+    {
+      "file": "CX-E02.png",
+      "item": "CX-E02",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "规则公示各档名称、概率和剩余名额",
+      "checks": {
+        "tiers": 4,
+        "matched_live_odds_and_stock": true
+      }
+    },
+    {
+      "file": "CX-E01_zh.png",
+      "item": "CX-E01",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "新用户首屏",
+      "checks": {
+        "draws_total": 0,
+        "steps": [
+          "开抽",
+          "挑选",
+          "赢奖"
+        ],
+        "top_prize": "50 USD 优惠券",
+        "draw_enabled": true
+      }
+    },
+    {
+      "file": "CX-E02_zh.png",
+      "item": "CX-E02",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "规则公示各档名称、概率和剩余名额",
+      "checks": {
+        "tiers": 4,
+        "matched_live_odds_and_stock": true
+      }
+    },
+    {
+      "file": "CX-E04.png",
+      "item": "CX-E04",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "必中活动真实中奖，展示奖品和使用说明",
+      "checks": {
+        "prize_id": "T1_COUPON_50",
+        "prize_name": "USD 50 coupon",
+        "usage": "Added to your coupon wallet and applied at checkout during the event."
+      }
+    },
+    {
+      "file": "CX-E04_zh.png",
+      "item": "CX-E04",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "必中活动真实中奖，展示奖品和使用说明",
+      "checks": {
+        "prize_id": "T1_COUPON_50",
+        "prize_name": "50 USD 优惠券",
+        "usage": "已放入你的券包，活动期间结账时自动可用。"
+      }
+    },
+    {
+      "file": "CX-E05.png",
+      "item": "CX-E05",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "未中奖并进入二选一挑单品",
+      "checks": {
+        "outcome": "no_prize",
+        "choices": 2
+      }
+    },
+    {
+      "file": "CX-E05_zh.png",
+      "item": "CX-E05",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "未中奖并进入二选一挑单品",
+      "checks": {
+        "outcome": "no_prize",
+        "choices": 2
+      }
+    },
+    {
+      "file": "CX-E06.png",
+      "item": "CX-E06",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "次数用完并显示分享加次入口",
+      "checks": {
+        "remaining_chances": 0,
+        "draws_total": 3,
+        "share_bonus_visible": true
+      }
+    },
+    {
+      "file": "CX-E06_zh.png",
+      "item": "CX-E06",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "次数用完并显示分享加次入口",
+      "checks": {
+        "remaining_chances": 0,
+        "draws_total": 3,
+        "share_bonus_visible": true
+      }
+    },
+    {
+      "file": "CX-E07_not_started.png",
+      "item": "CX-E07",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "The fitting room isn't open yet",
+      "checks": {
+        "activity_status": "not_started",
+        "draw_disabled": true
+      }
+    },
+    {
+      "file": "CX-E07_not_started_zh.png",
+      "item": "CX-E07",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "试衣间还没开门",
+      "checks": {
+        "activity_status": "not_started",
+        "draw_disabled": true
+      }
+    },
+    {
+      "file": "CX-E07_ended.png",
+      "item": "CX-E07",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "This event has ended",
+      "checks": {
+        "activity_status": "ended",
+        "draw_disabled": true
+      }
+    },
+    {
+      "file": "CX-E07_ended_zh.png",
+      "item": "CX-E07",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "活动已经结束",
+      "checks": {
+        "activity_status": "ended",
+        "draw_disabled": true
+      }
+    },
+    {
+      "file": "CX-E08.png",
+      "item": "CX-E08",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "第一档售罄，其余档仍有库存",
+      "checks": {
+        "sold_out_prize": "T1_COUPON_50",
+        "remaining_other_tier": 800
+      }
+    },
+    {
+      "file": "CX-E08_zh.png",
+      "item": "CX-E08",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "第一档售罄，其余档仍有库存",
+      "checks": {
+        "sold_out_prize": "T1_COUPON_50",
+        "remaining_other_tier": 800
+      }
+    },
+    {
+      "file": "CX-E11.png",
+      "item": "CX-E11",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "375px 宽完成一次抽取和挑选",
+      "checks": {
+        "scroll_width": 375,
+        "picked_item": "C014",
+        "draws_total": 1,
+        "pick_sheet_closed": true,
+        "full_page_capture_height": 2085
+      }
+    },
+    {
+      "file": "CX-E11_zh.png",
+      "item": "CX-E11",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "375px 宽完成一次抽取和挑选",
+      "checks": {
+        "scroll_width": 375,
+        "picked_item": "C005",
+        "draws_total": 1,
+        "pick_sheet_closed": true,
+        "full_page_capture_height": 1951
+      }
+    },
+    {
+      "file": "CX-E12.png",
+      "item": "CX-E12",
+      "ui": "en",
+      "viewport": "375x812@2",
+      "state": "正式 G01 活动的实际未中奖反馈",
+      "checks": {
+        "source": "eval_outputs/G01.json",
+        "outcome": "no_prize",
+        "g01_generated_copy_rendered": true,
+        "checked_visible_copy": "Your look, your call Draw a prize tag, then pick one of two pieces to build your outfit — friends vote for their favorite. No prize tag this time Your pick never changes your prize."
+      }
+    },
+    {
+      "file": "CX-E12_zh.png",
+      "item": "CX-E12",
+      "ui": "zh",
+      "viewport": "375x812@2",
+      "state": "正式 G01 活动的实际未中奖反馈",
+      "checks": {
+        "source": "eval_outputs/G01.json",
+        "outcome": "no_prize",
+        "g01_generated_copy_rendered": false,
+        "checked_visible_copy": "Your look, your call 抽吊牌、挑单品、拼出你的大促 Look。 这次未中奖 挑哪件都不会影响中奖。"
+      }
+    },
+    {
+      "file": "OPS-02.png",
+      "item": "OPS-02",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "概率总和越界，红色错误提示与禁用的发布按钮",
+      "checks": {
+        "error": "各档 probability 之和为 1.5100，不能超过 1",
+        "publish_disabled": true
+      }
+    },
+    {
+      "file": "OPS-03.png",
+      "item": "OPS-03",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "G02 系统补全标记、参数与补全原因",
+      "checks": {
+        "assumptions": [
+          "time_window.timezone",
+          "limits.per_user_wins",
+          "tiers[*].probability"
+        ]
+      }
+    },
+    {
+      "file": "OPS-01_preview.png",
+      "item": "OPS-01",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "发布前的消费者手机预览，参与按钮禁用",
+      "checks": {
+        "preview_only": true,
+        "preview_draw_disabled": true,
+        "publish_enabled": true
+      }
+    },
+    {
+      "file": "OPS-04.png",
+      "item": "OPS-04",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "活动基础次数和头奖库存修改前后对照",
+      "checks": {
+        "changed_fields": [
+          "limits.per_user_draws",
+          "tiers[0].stock_total"
+        ]
+      }
+    },
+    {
+      "file": "OPS-05_user.png",
+      "item": "OPS-05",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "发布进行中修改后，同一用户已用次数与中奖记录保留",
+      "checks": {
+        "user": "ev_ops_user",
+        "draws_before": 1,
+        "draws_after": 1,
+        "remaining_before": 2,
+        "remaining_after": 4,
+        "history_preserved": true
+      }
+    },
+    {
+      "file": "OPS-06_versions.png",
+      "item": "OPS-06",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "生效版本和旧版本旁的回滚按钮",
+      "checks": {
+        "live_version": 16,
+        "rollback_visible": true
+      }
+    },
+    {
+      "file": "OPS-07.png",
+      "item": "OPS-07",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "M03 沙特站复用结果，显示币种、时区与语言",
+      "checks": {
+        "source": "eval_outputs/M03.json",
+        "region": "SA",
+        "currency": "SAR",
+        "timezone": "Asia/Riyadh",
+        "locales": [
+          "ar",
+          "en"
+        ]
+      }
+    },
+    {
+      "file": "OPS-08.png",
+      "item": "OPS-08",
+      "ui": "zh",
+      "viewport": "1280x900",
+      "state": "与所导入配置一致的中文规则摘要",
+      "checks": {
+        "matches_server_summary": true
+      }
+    }
+  ]
+}

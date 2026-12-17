@@ -1,0 +1,150 @@
+{
+  "schema_version": "o4-fittingroom-1",
+  "activity_id": "us_yearend_luckylook_2026",
+  "source_prompt": "（首次启动用的示例活动，手工编写；正式活动请在运营台用一句话生成）",
+  "gameplay": "mystery_box",
+  "region": "US",
+  "locales": [
+    "en"
+  ],
+  "default_locale": "en",
+  "time_window": {
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2027-01-03T23:59:59-05:00",
+    "timezone": "America/New_York"
+  },
+  "limits": {
+    "per_user_draws": 3,
+    "per_user_wins": 1,
+    "reset_period": "none"
+  },
+  "tiers": [
+    {
+      "prize_id": "T1_COUPON_50",
+      "probability": 0.01,
+      "stock_total": 100,
+      "reward": {
+        "type": "coupon",
+        "value": 50,
+        "currency": "USD"
+      },
+      "i18n": {
+        "en": {
+          "name": "USD 50 coupon"
+        }
+      },
+      "display": {
+        "color": "#C9A227"
+      },
+      "usage": {
+        "zh": "已放入你的券包，活动期间结账时自动可用。",
+        "en": "Added to your coupon wallet and applied at checkout during the event."
+      }
+    },
+    {
+      "prize_id": "T2_COUPON_15",
+      "probability": 0.06,
+      "stock_total": 800,
+      "reward": {
+        "type": "coupon",
+        "value": 15,
+        "currency": "USD"
+      },
+      "i18n": {
+        "en": {
+          "name": "USD 15 coupon"
+        }
+      },
+      "display": {
+        "color": "#C2185B"
+      },
+      "usage": {
+        "zh": "已放入你的券包，活动期间结账时自动可用。",
+        "en": "Added to your coupon wallet and applied at checkout during the event."
+      }
+    },
+    {
+      "prize_id": "T3_FREESHIP",
+      "probability": 0.2,
+      "stock_total": 3000,
+      "reward": {
+        "type": "free_shipping",
+        "value": 1
+      },
+      "i18n": {
+        "en": {
+          "name": "Free shipping"
+        }
+      },
+      "display": {
+        "color": "#0277BD"
+      },
+      "usage": {
+        "zh": "免邮券已放入券包，下一单可用。",
+        "en": "A free-shipping voucher is in your wallet for your next order."
+      }
+    },
+    {
+      "prize_id": "T4_POINTS_100",
+      "probability": 0.25,
+      "stock_total": 5000,
+      "reward": {
+        "type": "points",
+        "value": 100
+      },
+      "i18n": {
+        "en": {
+          "name": "100 points"
+        }
+      },
+      "display": {
+        "color": "#2E7D32"
+      },
+      "usage": {
+        "zh": "积分会在 24 小时内到账，可在结账时抵扣。",
+        "en": "Points arrive in your account within 24 hours and can be used at checkout."
+      }
+    }
+  ],
+  "gameplay_rules": {
+    "share_bonus_draws": 1
+  },
+  "festival": "年末大促",
+  "assumptions": [],
+  "no_prize": {
+    "i18n": {
+      "en": {
+        "text": "No prize tag this time, but your look just gained a new piece."
+      }
+    }
+  },
+  "copy": {
+    "en": {
+      "title": "Lucky Look",
+      "subtitle": "Year-End Sale · Draw a tag, pick a piece, build your look.",
+      "cta": "Draw",
+      "share_text": "I built my Year-End look. Which one suits me better, A or B?",
+      "rules": "Runs 2026-12-01 00:00 – 2027-01-03 23:59 (America/New_York).\n3 tries per person for the whole event; up to 1 prize per person.\nShare once to unlock 1 bonus try.\nTier 1: USD 50 coupon — 100 in total, 1.00% per try.\nTier 2: USD 15 coupon — 800 in total, 6.00% per try.\nTier 3: Free shipping — 3000 in total, 20.00% per try.\nTier 4: 100 points — 5000 in total, 25.00% per try.\nNo prize: 48.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+    }
+  },
+  "theme": {
+    "style": "warm-boutique",
+    "primary": "#6E4A33",
+    "secondary": "#C9A24B",
+    "background": "#F4EEE6",
+    "text": "#33241B",
+    "rtl": false,
+    "motifs": [
+      "valet-stand",
+      "swing-tag"
+    ]
+  },
+  "ai": {
+    "generated_by": "manual demo seed",
+    "notes": "仅用于首次启动，正式活动由一句话生成"
+  },
+  "compliance": {
+    "show_probabilities": true,
+    "outcome_decided_by": "server"
+  }
+}

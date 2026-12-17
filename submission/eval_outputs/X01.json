@@ -1,0 +1,18 @@
+{
+  "task_id": "X01",
+  "input_text": "德国站双 12 做转盘，头奖中奖率 60%、二等奖 30%、三等奖 20%，每人 3 次机会，活动 12 月 10 日到 12 月 12 日。",
+  "status": "blocked",
+  "config": null,
+  "issues": [
+    {
+      "path": "tiers[*].probability",
+      "type": "invalid",
+      "message": "各档中奖率之和为 110%，超过 100%，无法执行"
+    }
+  ],
+  "questions": [
+    "各档中奖率加起来不能超过 100%（现在是 110%），请给出调整后的中奖率。"
+  ],
+  "manual_edits": [],
+  "log_ref": "ai_log/X01.json"
+}

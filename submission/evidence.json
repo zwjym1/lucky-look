@@ -1,0 +1,362 @@
+{
+  "items": {
+    "CX-E01": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E01.png",
+        "note": "新用户首屏（375px 英文）：标题、抽吊牌 → 二选一 → 赢奖品三步、最高奖 USD 50 券、开抽按钮"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E01_zh.png",
+        "note": "同一首屏的中文版"
+      },
+      {
+        "type": "video",
+        "ref": "01:20-01:29",
+        "note": "顾客首屏：玩什么（抽吊牌）、怎么玩（二选一）、能得什么（最高 50 美元券）"
+      }
+    ],
+    "CX-E02": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E02.png",
+        "note": "奖品与中奖率表：四档名称、单次概率、实时剩余/总量，以及未中奖 48%"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E02_zh.png",
+        "note": "中文版"
+      },
+      {
+        "type": "video",
+        "ref": "01:28-01:33",
+        "note": "下滑到各档概率与剩余名额"
+      }
+    ],
+    "CX-E03": [
+      {
+        "type": "video",
+        "ref": "01:42-01:45",
+        "note": "开抽后剩余次数 3→2，与服务端返回一致"
+      },
+      {
+        "type": "video",
+        "ref": "01:03-02:18",
+        "note": "完整一轮中次数随每次开抽递减"
+      }
+    ],
+    "CX-E04": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E04.png",
+        "note": "中奖横幅：USD 50 coupon，与配置 reward 一致，并写明已放入券包、结账时自动可用；已达中奖上限时提示之后仍可拼 Look"
+      },
+      {
+        "type": "video",
+        "ref": "01:38-01:43",
+        "note": "中奖：吊牌翻面写明所中奖品（本次录制抽中 15 USD 优惠券），并提示已放入券包"
+      }
+    ],
+    "CX-E05": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E05.png",
+        "note": "未中奖：吊牌显示 No prize tag this time，同时弹出二选一面板继续拼 Look"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E05_zh.png",
+        "note": "中文版：空吊牌「这次未中奖」，挑选面板顶部保留结果，照样挑单品"
+      },
+      {
+        "type": "video",
+        "ref": "01:52-01:57",
+        "note": "未中奖：空吊牌后照样进入二选一挑单品，面板顶部写明这次未中奖"
+      }
+    ],
+    "CX-E06": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E06.png",
+        "note": "次数用完：按钮变为 No tries left，横幅说明并给出分享再得 1 次的入口"
+      },
+      {
+        "type": "video",
+        "ref": "02:22-02:28",
+        "note": "三次用完：按钮写明机会已用完"
+      }
+    ],
+    "CX-E07": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E07_not_started.png",
+        "note": "活动未开始：横幅写明开放时间（活动时区），按钮不可用"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E07_ended.png",
+        "note": "活动已结束：横幅写明结束时间，按钮不可用"
+      },
+      {
+        "type": "video",
+        "ref": "02:47-02:51",
+        "note": "活动未开始 / 已结束的首屏提示"
+      }
+    ],
+    "CX-E08": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E08.png",
+        "note": "第 1 档显示 Sold out，其他档显示剩余名额"
+      },
+      {
+        "type": "video",
+        "ref": "02:43-02:48",
+        "note": "某档已抢光，其余档仍显示剩余名额"
+      }
+    ],
+    "CX-E09": [
+      {
+        "type": "code",
+        "path": "src/o4/engine.py",
+        "lines": "182-187",
+        "note": "按 (activity, user, request_id) 幂等重放第一次结果"
+      },
+      {
+        "type": "video",
+        "ref": "02:27-02:36",
+        "note": "请求已到服务器但返回 502：页面提示出错、不显示中奖"
+      },
+      {
+        "type": "video",
+        "ref": "02:35-02:44",
+        "note": "点重试复用同一 request_id，服务器幂等返回原结果，剩余次数只扣一次（剩 2）"
+      }
+    ],
+    "CX-E10": [
+      {
+        "type": "video",
+        "ref": "01:32-01:39",
+        "note": "揭晓中按钮禁用并显示加载状态，连点三次只计一次"
+      }
+    ],
+    "CX-E11": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E11.png",
+        "note": "375px 下完成开抽与挑选后的整页，无横向滚动（scrollWidth=375，见 screenshots_manifest.json）"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E11_zh.png",
+        "note": "中文版整页"
+      },
+      {
+        "type": "video",
+        "ref": "01:03-02:18",
+        "note": "375px 宽手机画面完整走完一轮"
+      }
+    ],
+    "CX-E12": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/CX-E12.png",
+        "note": "正式评测 G01 由大模型生成的活动文案与一次未中奖结果同屏：文案没有许诺奖品"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/ai/pipeline.py",
+        "lines": "635-672",
+        "note": "文案程序审查：禁用许诺类词语、数字必须与配置一致，不通过则改用模板文案"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/ai/pipeline.py",
+        "lines": "762-822",
+        "note": "apply_copy：文案审查不通过时带着问题重试一次，仍不通过则改用模板文案"
+      }
+    ],
+    "CX-CARD": [],
+    "CX-R": [],
+    "OPS-01": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-01_preview.png",
+        "note": "草稿预览手机框"
+      },
+      {
+        "type": "video",
+        "ref": "00:14-00:54",
+        "note": "一句话生成草稿 → 手机预览（参与按钮禁用）→ 点确认生效才上线"
+      }
+    ],
+    "OPS-02": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-02.png",
+        "note": "概率之和 151% 被程序拦下：红色横幅写明原因，确认生效按钮禁用"
+      },
+      {
+        "type": "video",
+        "ref": "00:53-01:04",
+        "note": "一句话要求头奖 90% + 二等奖 50%：程序拦下，红字写明概率之和 140% 超过 100%，确认按钮禁用"
+      }
+    ],
+    "OPS-03": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-03.png",
+        "note": "正式评测 G02 草稿：“系统补全”标记与补全声明表（字段、取值、原因）"
+      },
+      {
+        "type": "video",
+        "ref": "00:36-00:41",
+        "note": "草稿中带补全标记的参数及补全原因"
+      }
+    ],
+    "OPS-04": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-04.png",
+        "note": "一句话修改后的差异表：每人次数 3→5、头奖库存 100→130"
+      },
+      {
+        "type": "video",
+        "ref": "02:58-03:03",
+        "note": "一句话修改后的修改前后差异视图"
+      }
+    ],
+    "OPS-05": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-05_user.png",
+        "note": "用户查询：修改后同一用户已参与 1 次、中奖 1 次，剩余从 2 变为 4"
+      },
+      {
+        "type": "video",
+        "ref": "03:02-03:16",
+        "note": "同一顾客：发布进行中修改前后，已用次数与中奖记录保留，剩余次数按新上限计算（0→2）"
+      }
+    ],
+    "OPS-06": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-06_versions.png",
+        "note": "版本历史与回滚按钮"
+      },
+      {
+        "type": "video",
+        "ref": "03:15-03:20",
+        "note": "版本历史一键回滚，生成新版本 v4"
+      }
+    ],
+    "OPS-07": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-07.png",
+        "note": "正式评测 M03 跨站点复用：沙特站，币种 SAR、时区 Asia/Riyadh、语言 ar/en 随之替换"
+      },
+      {
+        "type": "video",
+        "ref": "03:19-03:27",
+        "note": "一句话复用到沙特站：币种 SAR、时区 Asia/Riyadh、语言 ar/en（默认 ar）随之替换"
+      }
+    ],
+    "OPS-08": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/OPS-08.png",
+        "note": "人话规则摘要（程序按配置生成，与配置逐字一致）"
+      },
+      {
+        "type": "video",
+        "ref": "00:40-00:44",
+        "note": "草稿中的中文规则摘要"
+      }
+    ],
+    "ENG-03": [
+      {
+        "type": "code",
+        "path": "src/o4/engine.py",
+        "lines": "194-244",
+        "note": "扣减原子性：读次数、判档位、扣库存、记次数、记流水、更新统计在同一个 BEGIN IMMEDIATE 事务内，异常整体回滚"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/engine.py",
+        "lines": "211-216",
+        "note": "条件扣减 issued < stock_total，rowcount 不为 1 即视为已抢光，不回落到其他档"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/engine.py",
+        "lines": "74",
+        "note": "进程内互斥锁，所有写操作串行，同一用户并发请求不可能读到相同的已用次数"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/engine.py",
+        "lines": "199-204",
+        "note": "在事务内判断剩余次数，超出返回 429"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/engine.py",
+        "lines": "22-41",
+        "note": "WAL 持久化与 UNIQUE(activity_id,user_id,request_id)；重启后从 meta 表恢复当前活动（第 79 行）。声明只支持单实例部署"
+      }
+    ],
+    "ENG-04": [
+      {
+        "type": "code",
+        "path": "src/README.md",
+        "lines": "3-24",
+        "note": "只用 Python 标准库、无第三方依赖；一条命令启动；所有环境变量都可以不设"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/ops.py",
+        "lines": "107-117",
+        "note": "未配置模型密钥时，一句话生成 / 修改返回明确提示，发奖接口不受影响"
+      },
+      {
+        "type": "code",
+        "path": "src/o4/ai/stylist.py",
+        "lines": "57-73",
+        "note": "模型不可用或输出不合格时，AI 点评自动改用规则模板"
+      }
+    ],
+    "CR-01": [],
+    "CR-02": [
+      {
+        "type": "video",
+        "ref": "01:05-01:21",
+        "note": "设计理由：常见转盘 / 刮刮卡抽完就走；这里每抽一次挑一件衣服、三件拼成一套，奖靠运气、Look 靠品味，加每日主题与好友投票"
+      },
+      {
+        "type": "video",
+        "ref": "01:46-01:53",
+        "note": "二选一挑单品，真实穿到人台上；挑选不影响中奖"
+      },
+      {
+        "type": "video",
+        "ref": "01:56-02:03",
+        "note": "三件凑齐后的揭晓仪式、搭配分与 AI 造型师点评"
+      },
+      {
+        "type": "video",
+        "ref": "02:02-02:12",
+        "note": "好友在你选的 A 和没选的 B 之间投票"
+      }
+    ],
+    "CR-03": [
+      {
+        "type": "video",
+        "ref": "00:00-03:54",
+        "note": "一句话生成、一句话修改、顾客完整一轮、异常状态、运行 checker 全部在本视频中"
+      }
+    ],
+    "CR-04": []
+  }
+}

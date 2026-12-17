@@ -1,0 +1,118 @@
+{
+  "task_id": "G04",
+  "input_text": "巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "br_group_buy_20261201",
+    "source_prompt": "巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。",
+    "gameplay": "group_buy",
+    "region": "BR",
+    "locales": [
+      "pt"
+    ],
+    "default_locale": "pt",
+    "time_window": {
+      "start": "2026-12-01T00:00:00-03:00",
+      "end": "2026-12-07T23:59:59-03:00",
+      "timezone": "America/Sao_Paulo"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_100",
+        "probability": 0.4,
+        "stock_total": 300,
+        "reward": {
+          "type": "coupon",
+          "value": 100,
+          "currency": "BRL"
+        },
+        "i18n": {
+          "pt": {
+            "name": "Cupom de BRL 100"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event.",
+          "pt": "Adicionado à sua carteira de cupons e aplicado no checkout durante a campanha."
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "group_size": 3,
+      "leader_bonus_draws": 1
+    },
+    "festival": "周年庆",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "limits.reset_period",
+        "value": "none",
+        "reason": "需求没有说“每天”，按整场活动累计"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.4",
+        "reason": "需求没有给中奖率，按各档库存占比分配，整体中奖率约 40%，各档预计在约 750 次参与后同步发完"
+      }
+    ],
+    "copy": {
+      "pt": {
+        "title": "Monte seu look da sorte",
+        "subtitle": "Sorteie sua etiqueta, escolha uma peça do catálogo e convide a galera para votar no seu look.",
+        "cta": "Sortear etiqueta",
+        "share_text": "Já montei meu look no Look da Sorte! Vem votar: Look A ou Look B?",
+        "rules": "Vai de 2026-12-01 00:00 a 2026-12-07 23:59 (America/Sao_Paulo).\n1 tentativa por pessoa durante todo o evento; sem limite de prêmios.\nNível 1: cupom de BRL 100 — 300 no total, 40.00% por tentativa.\nSem prêmio: 60.00%. Se um nível esgotar, esse resultado passa a ser 'sem prêmio' — ele nunca muda para outro nível."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "pt": {
+          "text": "Dessa vez a etiqueta veio sem mimo, mas seu look ainda pode ganhar a votação da galera. Bora tentar de novo mais tarde?"
+        }
+      }
+    },
+    "theme": {
+      "style": "festive-minimal fashion-editorial bold-type warm-neutral soft-confetti",
+      "primary": "#C72C5B",
+      "secondary": "#E8A33D",
+      "background": "#FFF6F1",
+      "text": "#2B1B22",
+      "rtl": false,
+      "motifs": [
+        "price-tag outline",
+        "hanger icon",
+        "confetti dots",
+        "ribbon arc"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G04.json"
+}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Look 原型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful promo game, bold but tidy
+   IDEA a boutique garment rail: pieces drop onto two hangers, prize outcomes are literal swing tags
+   PICTURE the rail + mannequin stage, drawn in SVG, wearing the look as you build it
+   COLOUR fuchsia field #E0245E, blush #FFE6EE, ink #1B0D14, lime tag accent #D7F25A
+   TYPE Archivo 900 display + Noto Sans SC text
+   LAYOUT single phone column (max 460px); stage first, then look card, odds, rules */
+:root{--f:#E0245E;--blush:#FFE6EE;--ink:#1B0D14;--lime:#D7F25A;--paper:#FFFFFF;--mute:#6E5862;--line:#F0D3DD;--ok:#1E7D4F;--bad:#B3261E;--warn:#9A5B00}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--blush);color:var(--ink);font:15px/1.5 "Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+.app{max-width:460px;margin:0 auto;padding:0 0 28px;background:var(--paper);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<style>
+.hd{background:var(--f);color:#fff;padding:12px 16px 0}
+.hd .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.18);font-weight:700}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.pill.ns i{background:#FFC857}.pill.end i{background:#FF9AA2}
+.lang button{border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:8px;padding:2px 9px;font-size:12px;min-height:28px}
+.lang button.on{background:#fff;color:var(--f)}
+.hd h1{font:900 30px/1.05 Archivo,"Noto Sans SC",sans-serif;letter-spacing:-.02em;margin:10px 0 4px}
+.hd p{margin:0 0 12px;opacity:.92;font-size:14px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:12px}
+.how div{background:rgba(255,255,255,.14);border-radius:12px;padding:7px 8px;font-size:12px;line-height:1.3}
+.how b{display:block;font:900 15px Archivo,sans-serif}
+.how .gold{background:var(--lime);color:var(--ink)}
+</style>
+<header class="hd">
+  <div class="row"><span class="pill" id="pill"><i></i><span id="pillT"></span></span><span class="lang" id="lang"></span></div>
+  <h1 id="h1"></h1>
+  <p id="sub"></p>
+  <div class="how"><div><b id="h1a"></b><span id="h1b"></span></div><div><b id="h2a"></b><span id="h2b"></span></div><div class="gold"><b id="h3a"></b><span id="h3b"></span></div></div>
+</header>
+
+<style>
+.stage{position:relative;background:linear-gradient(180deg,var(--f) 0,var(--f) 30%,#C21A50 100%);height:290px;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.tagc{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:200px;pointer-events:none}
+.swing{transform-origin:50% 0;background:var(--lime);color:var(--ink);border-radius:10px 10px 14px 14px;padding:16px 12px 10px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.15);position:relative;opacity:0}
+.swing:before{content:"";position:absolute;top:6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--f)}
+.swing.miss{background:#fff}
+.swing.show{opacity:1;animation:sw 1.4s ease-out}
+.swing small{display:block;font-size:11px;font-weight:700;opacity:.7}
+.swing b{display:block;font:900 19px/1.15 Archivo,"Noto Sans SC",sans-serif}
+@keyframes sw{0%{transform:rotate(-16deg) translateY(-30px)}35%{transform:rotate(10deg)}60%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+.picks{position:absolute;left:0;right:0;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.pick{background:#fff;border:3px solid transparent;border-radius:14px;padding:8px 10px;text-align:start;min-height:84px;box-shadow:0 4px 0 rgba(0,0,0,.18);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.pick.in{transform:none}.pick:nth-child(2){transition-delay:.08s}
+.pick:hover,.pick:focus-visible{border-color:var(--lime);outline:none}
+.pick .sw{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.15)}
+.pick b{font-size:13px;line-height:1.25}
+.pick small{display:block;color:var(--mute);font-size:11.5px;margin-top:3px}
+.stage .cue{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;font-weight:700;font-size:13px}
+.stage.busy .rail{animation:shake .25s linear infinite alternate}
+@keyframes shake{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+</style>
+<section class="stage" id="stage" aria-live="polite">
+  <svg viewBox="0 0 460 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="rail"><rect x="30" y="20" width="400" height="8" rx="4" fill="#F7C6D5"/><rect x="30" y="26" width="400" height="3" fill="rgba(0,0,0,.15)"/>
+      <g fill="none" stroke="#F7C6D5" stroke-width="3"><path d="M92 28 q0 12 10 14 M368 28 q0 12 -10 14"/></g></g>
+    <g transform="translate(300 60)">
+      <ellipse cx="60" cy="214" rx="56" ry="8" fill="rgba(0,0,0,.18)"/>
+      <circle cx="60" cy="14" r="13" fill="#F3D9C7"/><rect x="56" y="26" width="8" height="8" fill="#F3D9C7"/>
+      <path id="mTop" d="M30 36 Q60 28 90 36 L96 96 Q60 104 24 96Z" fill="#fff" stroke="rgba(0,0,0,.12)"/>
+      <path d="M33 96 L87 96 L82 168 L67 168 L60 116 L53 168 L38 168Z" fill="#EFD7DF"/>
+      <path id="mShoeL" d="M36 168 L54 168 L54 176 L30 176 Q30 170 36 168Z" fill="#fff" stroke="rgba(0,0,0,.15)"/>
+      <path id="mShoeR" d="M66 168 L84 168 Q90 170 90 176 L66 176Z" fill="#fff" stroke="rgba(0,0,0,.15)"/>
+      <g id="mAcc" opacity=".25"><path d="M94 70 q8 -14 16 0" fill="none" stroke="#fff" stroke-width="2"/><rect id="mBag" x="90" y="70" width="24" height="20" rx="4" fill="#fff"/></g>
+      <rect x="56" y="176" width="8" height="34" fill="#E7C3CF"/>
+    </g>
+  </svg>
+  <div class="tagc"><div class="swing" id="swing"></div></div>
+  <div class="picks" id="picks"></div>
+  <div class="cue" id="cue"></div>
+</section>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:12px 16px 8px}
+.big{font:900 32px/1 Archivo,sans-serif}
+.lbl{font-size:12.5px;color:var(--mute)}
+.cta{display:block;width:calc(100% - 32px);margin:0 16px;border:0;border-radius:16px;padding:15px;min-height:54px;background:var(--ink);color:#fff;font:900 18px Archivo,"Noto Sans SC",sans-serif;box-shadow:0 5px 0 var(--f)}
+.cta:active{transform:translateY(2px);box-shadow:0 3px 0 var(--f)}
+.cta[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;margin-inline-end:8px;vertical-align:-2px;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.msg{margin:10px 16px 0;border-radius:14px;padding:11px 13px;font-size:13.5px;background:var(--blush)}
+.msg b{display:block;font-size:14.5px;margin-bottom:2px}
+.msg.bad{background:#FDE7E5;border:1px solid #F2B8B2}.msg.warn{background:#FFF3DC;border:1px solid #F1D39A}.msg.win{background:var(--lime)}
+.msg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.b2{border:2px solid var(--ink);background:#fff;border-radius:11px;padding:7px 12px;font-weight:700;font-size:13.5px;min-height:40px}
+.b2.solid{background:var(--ink);color:#fff}
+</style>
+<div class="bar"><div><div class="big" id="left">3</div><div class="lbl" id="leftL"></div></div><div style="text-align:end"><div class="lbl" id="winsL"></div><div class="lbl" id="cd"></div></div></div>
+<button class="cta" id="cta" type="button"></button>
+<div id="msg"></div>
+
+<style>
+.card{margin:14px 16px 0;border:1px solid var(--line);border-radius:18px;padding:13px 14px}
+.card h2{margin:0 0 9px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 small{font-weight:400;font-size:12px;color:var(--mute)}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.look{border-radius:14px;padding:9px 10px;background:var(--blush)}
+.look.b{background:#F6F1F3}
+.look h3{margin:0 0 5px;font:900 14px Archivo,"Noto Sans SC",sans-serif}
+.look ul{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.3}
+.look li{display:flex;gap:6px;align-items:flex-start;margin:4px 0}
+.look .sw{flex:none;width:12px;height:12px;border-radius:4px;margin-top:2px;border:1px solid rgba(0,0,0,.15)}
+.score{display:flex;align-items:baseline;gap:6px;margin:10px 0 6px}
+.score b{font:900 40px/1 Archivo,sans-serif;color:var(--f)}
+.mt{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+.mt .tr{height:8px;border-radius:8px;background:#F3E3E9;overflow:hidden}.mt .tr i{display:block;height:100%;background:var(--f)}
+.mt span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.why{font-size:12px;color:var(--mute);margin:2px 0 0 5.5em;padding-inline-start:8px}
+.note{font-size:11.5px;color:var(--mute);margin-top:8px}
+</style>
+<section class="card" id="lookCard">
+  <h2><span id="lookH"></span><small id="lookS"></small></h2>
+  <div class="looks"><div class="look"><h3 id="lA"></h3><ul id="ulA"></ul></div><div class="look b"><h3 id="lB"></h3><ul id="ulB"></ul></div></div>
+  <div id="scoreBox"></div>
+  <div id="shareBox"></div>
+  <p class="note" id="lookNote"></p>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-weight:400;color:var(--mute);font-size:12px;text-align:start;padding:0 0 6px}
+td{border-top:1px solid var(--line);padding:7px 0}
+.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+.so{display:inline-block;background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-inline-start:4px}
+.fair{font-size:12.5px;margin:10px 0 0;padding-inline-start:9px;border-inline-start:3px solid var(--f);color:var(--mute)}
+details summary{font-weight:700;cursor:pointer;min-height:28px}
+.rules{white-space:pre-line;font-size:13px;margin:6px 0 0}
+</style>
+<section class="card"><h2><span id="oddsH"></span><small id="oddsS"></small></h2>
+  <table><thead><tr><th id="thP"></th><th class="n" id="thO"></th><th class="n" id="thL"></th></tr></thead><tbody id="odds"></tbody></table>
+  <p class="fair" id="fair"></p></section>
+<section class="card"><details><summary id="rulesH"></summary><p class="rules" id="rules"></p></details></section>
+
+<style>
+.vote{background:var(--f);color:#fff;padding:16px}
+.vote h2{font:900 24px/1.1 Archivo,"Noto Sans SC",sans-serif;margin:0 0 4px}
+.vote .looks .look{background:#fff;color:var(--ink);display:flex;flex-direction:column}
+.vote .look ul{flex:1}
+.vote .b2{color:var(--ink)}
+.vbtn{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:10px;min-height:44px;background:var(--lime);color:var(--ink);font-weight:900}
+.vbtn[disabled]{opacity:.6}
+.res{height:12px;border-radius:10px;background:rgba(255,255,255,.35);overflow:hidden;margin-top:6px}.res i{display:block;height:100%;background:var(--lime)}
+.lb li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.lb{list-style:none;padding:0;margin:0}
+.lb .me{background:var(--lime);border-radius:8px;padding-inline:6px}
+.chips{display:flex;gap:4px}.chips i{width:12px;height:12px;border-radius:4px;border:1px solid rgba(0,0,0,.12)}
+</style>
+<section id="voteView" hidden></section>
+<section class="card" id="boardCard"><h2><span id="lbH"></span><small id="lbS"></small></h2><ol class="lb" id="lb"></ol><p class="note" id="lbNote"></p></section>
+
+<style>
+.demo{margin:18px 16px 0;border:2px dashed #C9A3B3;border-radius:16px;padding:12px;background:#FFF9FB}
+.demo h2{margin:0 0 4px;font-size:14px}
+.demo p{margin:0 0 8px;font-size:12px;color:var(--mute)}
+.demo .g{display:flex;flex-wrap:wrap;gap:6px}
+.demo button{border:1px solid #C9A3B3;background:#fff;border-radius:10px;padding:6px 10px;font-size:12.5px;min-height:36px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;max-width:92vw;transition:transform .3s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+.foot{text-align:center;font-size:11.5px;color:var(--mute);margin-top:14px;padding:0 16px}
+</style>
+<section class="demo"><h2>原型演示控制（正式版里没有这块）</h2><p>原型的"服务器"在浏览器里模拟，规则与正式发奖接口一致：概率公示、库存不超发、次数上限、请求幂等。商品、奖品、排行榜都是虚构示例数据。</p>
+<div class="g">
+<button type="button" data-d="new">换个新玩家</button>
+<button type="button" data-d="err">下一次参与断网</button>
+<button type="button" data-d="lost">下一次响应丢失</button>
+<button type="button" data-d="sold">头奖抢光</button>
+<button type="button" data-d="soldall">全部抢光</button>
+<button type="button" data-d="ns">活动未开始</button>
+<button type="button" data-d="end">活动已结束</button>
+<button type="button" data-d="open">恢复进行中</button>
+<button type="button" data-d="friend">切到朋友视角（投票页）</button>
+<button type="button" data-d="votes">模拟 5 位朋友投票</button>
+</div></section>
+<p class="foot" id="foot"></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CAT=__CATALOG__;
+const SW={"墨绿":"#2F5D4A","藏青":"#1F2D4D","燕麦色":"#D9C8A9","浅粉":"#F2C6CF","薰衣草紫":"#B9A6D9","浅灰":"#C8CACC","酒红":"#7A2335","焦糖":"#A8672F","雾霾蓝":"#8FA6BD","象牙白":"#F3EDE0","芥末黄":"#D4A72C"};
+const NEUTRAL=new Set(["燕麦色","浅灰","象牙白","藏青","焦糖"]);
+const FAMILY={"浅粉":"pastel","薰衣草紫":"pastel","雾霾蓝":"pastel","墨绿":"deep","酒红":"deep","芥末黄":"warm","焦糖":"warm"};
+const OCC=["通勤","约会","派对","出行","度假","街头","商务休闲","海边"];
+const PROMO=["大促爆款","限时低价","新品"];
+const ITEM=Object.fromEntries(CAT.map(c=>[c[0],{id:c[0],en:c[1],zh:c[2],slot:c[3],color:c[4],price:c[5],tags:c[6]}]));
+const SLOTS=["top","shoes","acc"];
+
+// ---------- 模拟服务器：与正式接口同一套规则 ----------
+const ACT={id:"us_yearend_lucky_look",status:"open",perUser:3,perWins:1,share:1,
+  start:"2026-12-01T00:00:00-05:00",end:"2027-01-03T23:59:59-05:00",tz:"America/New_York",
+  tiers:[{id:"T1_COUPON_50",p:.01,stock:100,issued:37,zh:"50 美元优惠券",en:"USD 50 coupon",c:"#E0245E",use:["已放入券包，结账时自动可用。","In your wallet, applied at checkout."]},
+         {id:"T2_COUPON_15",p:.06,stock:800,issued:412,zh:"15 美元优惠券",en:"USD 15 coupon",c:"#F28AA8",use:["已放入券包，结账时自动可用。","In your wallet, applied at checkout."]},
+         {id:"T3_FREESHIP",p:.2,stock:3000,issued:1630,zh:"免邮券",en:"Free shipping",c:"#9BC53D",use:["免邮券已放入券包，下一单可用。","Voucher in your wallet for your next order."]},
+         {id:"T4_POINTS_100",p:.25,stock:5000,issued:2311,zh:"100 积分",en:"100 points",c:"#1B0D14",use:["积分 24 小时内到账。","Points arrive within 24 hours."]}]};
+const DB={users:{},draws:{},votes:{},fault:null};
+let rng=Date.now()%2147483647||7;const rnd=()=>(rng=rng*16807%2147483647)/2147483647;
+function user(u){return DB.users[u]||(DB.users[u]={used:0,wins:0,bonus:0,shared:false,hist:[],picks:{},passed:{}})}
+function serverDraw(u,rid){
+  if(DB.fault==="before"){DB.fault=null;return Promise.reject(new Error("network"))}
+  const key=u+"|"+rid;if(DB.draws[key])return Promise.resolve({status:200,body:{...DB.draws[key],replayed:true}});
+  if(ACT.status!=="open")return Promise.resolve({status:403,body:{error:ACT.status}});
+  const us=user(u),left=ACT.perUser+us.bonus-us.used;if(left<=0)return Promise.resolve({status:429,body:{error:"no_chances_left",remaining_chances:0}});
+  let r=rnd(),acc=0,tier=null;for(const t of ACT.tiers){acc+=t.p;if(r<acc){tier=t;break}}
+  if(tier&&us.wins>=ACT.perWins)tier=null; else if(tier&&tier.issued>=tier.stock)tier=null;
+  if(tier){tier.issued++;us.wins++}
+  us.used++;const slot=SLOTS.find(s=>!us.picks[s])||SLOTS[us.used%3];
+  const pool=CAT.filter(c=>c[3]===slot).map(c=>c[0]);const a=pool[Math.floor(rnd()*pool.length)];let b=a;while(b===a)b=pool[Math.floor(rnd()*pool.length)];
+  const res={prize_id:tier?tier.id:null,remaining_chances:left-1,draw_seq:Object.keys(DB.draws).length+1,slot:slot,candidates:[a,b]};
+  DB.draws[key]=res;us.hist.push(res);
+  if(DB.fault==="after"){DB.fault=null;return Promise.reject(new Error("lost"))}
+  return Promise.resolve({status:200,body:res});
+}
+function serverPick(u,seq,item){const us=user(u),d=us.hist.find(h=>h.draw_seq===seq);if(!d||d.picked)return;d.picked=item;us.picks[d.slot]=item;us.passed[d.slot]=d.candidates.find(x=>x!==item)}
+function lag(p){return new Promise(ok=>setTimeout(ok,650+rnd()*400)).then(()=>p)}
+
+// ---------- 搭配评分：透明规则，不影响中奖 ----------
+function scoreLook(ids,zh){
+  const it=ids.map(i=>ITEM[i]).filter(Boolean);if(it.length<3)return null;
+  const acc=it.filter(x=>!NEUTRAL.has(x.color));const fams=new Set(acc.map(x=>FAMILY[x.color]||x.color));
+  let c,cw;if(new Set(it.map(x=>x.color)).size===1){c=30;cw=zh?"全身同色，干净但略单调":"Head-to-toe one colour: clean, a bit flat"}
+  else if(acc.length===0){c=34;cw=zh?"全中性色，稳妥耐看":"All neutrals: safe and easy"}
+  else if(acc.length===1){c=40;cw=zh?"中性色打底 + 一处亮色，最出彩":"Neutrals plus one pop of colour"}
+  else if(fams.size===1){c=32;cw=zh?"亮色同色系呼应":"Accents from one colour family"}
+  else if(acc.length===2){c=22;cw=zh?"两处亮色在抢戏":"Two accents compete"}else{c=14;cw=zh?"三处亮色，有点乱":"Three accents: busy"}
+  let best=0,bo="";for(const o of OCC){const n=it.filter(x=>x.tags.includes(o)||x.tags.includes("百搭")).length;if(n>best){best=n;bo=o}}
+  const seasons=new Set(it.flatMap(x=>x.tags.filter(t=>t==="春夏"||t==="秋冬")));
+  let s=(best>=3?30:best===2?18:8)+(seasons.size>1?0:10);
+  const sw=(best>=3?(zh?"三件都适合"+bo:"All three suit "+bo):best===2?(zh?"两件适合"+bo:"Two pieces suit "+bo):(zh?"场合各不相同":"Mixed occasions"))+(seasons.size>1?(zh?"；春夏和秋冬单品混搭":"; mixed seasons"):"");
+  const pn=it.filter(x=>x.tags.some(t=>PROMO.includes(t))).length;const p=Math.min(20,pn*7);
+  const pw=zh?pn+" 件是大促热门单品":pn+" event favourite"+(pn===1?"":"s");
+  return {total:c+s+p,parts:[[zh?"配色":"Colour",c,40,cw],[zh?"场合":"Occasion",s,40,sw],[zh?"大促单品":"Event picks",p,20,pw]]};
+}
+
+// ---------- 界面 ----------
+const T={zh:{open:"进行中",ns:"未开始",end:"已结束",h1:"搭出好运",sub:"年末大促 · 每次开抽都有一张奖品吊牌在揭晓，还有两件单品等你二选一。",
+  h1a:"开抽",h1b:"服务器揭晓奖品吊牌",h2a:"挑一件",h2b:"两件单品二选一，拼出你的 Look",h3a:"赢奖",h3b:"最高 50 美元券",
+  left:"次机会",wins:"已中奖 {w}/{m}",ends:"距结束 {t}",cta:"开抽",again:"再抽一次",busy:"正在揭晓…",none:"机会已用完",nsB:"尚未开始",endB:"活动已结束",pickNow:"先挑一件再继续",
+  cue:"点下方按钮开抽",pickCue:"二选一：挑一件放进你的 Look",tagWin:"奖品吊牌",tagMiss:"这次没有奖品",tagMissS:"但你还可以挑一件单品",
+  winM:"中奖了：{p}",nextT:"还剩 {n} 次机会。",last:"这是最后一次机会。",
+  out:"你的 3 次机会用完了",outB:"中到的奖品已在券包里。你的 Look 还在，去看看朋友怎么投票。",outS:"分享 Look 再得 {n} 次机会",
+  nsM:"活动还没开始",nsMB:"12 月 1 日 00:00（纽约时间）开始。奖品和中奖率先公示在下面。",endM:"活动已经结束",endMB:"已于 1 月 3 日结束。中到的奖品仍在券包里。",
+  err:"网络开小差了，什么都没丢",errB:"这次没能确认结果。点“重试”会取回同一次开抽的真实结果，不会再扣次数。",retry:"重试",
+  soldall:"奖品已全部抢光",soldallB:"现在开抽不会再有奖品吊牌，但仍可以挑单品、拼 Look、冲排行榜。",
+  lookH:"我的 Look",lookS:"运气决定奖品，品味决定得分",A:"Look A · 我挑的",B:"Look B · 我放弃的",empty:"还没挑",
+  score:"搭配分",of:"/100",shareA:"让朋友选：A 还是 B？",shareBonus:"（分享后 +{n} 次机会）",copied:"链接已复制，发给朋友投票吧",
+  lookNote:"搭配分按公开规则计算（配色 40 + 场合 40 + 大促单品 20），只用来上排行榜，和中奖概率无关。单品是目录里的穿搭灵感，不是奖品，参考价按 USD 显示。",
+  oddsH:"奖品与中奖率",oddsS:"单次概率 · 实时剩余",thP:"奖品",thO:"中奖率",thL:"剩余",so:"已抢光",noP:"未中奖",
+  fair:"开抽结果由服务器按上表的概率和库存决定，在你挑单品之前就已揭晓，挑哪件都不影响中奖。某档抢光后，本应抽中它的结果记为未中奖，不会改成别的奖品。",
+  rulesH:"完整规则",rules:"美国站 · 2026-12-01 00:00 至 2027-01-03 23:59（纽约时间）\n每人整场 3 次基础机会；分享你的 Look 额外 1 次（每人限 1 次）。\n每人整场最多中 1 次奖；中过后再开抽仍可挑单品、拼 Look。\n第 1 档 50 美元优惠券 100 份，单次 1%\n第 2 档 15 美元优惠券 800 份，单次 6%\n第 3 档 免邮券 3000 份，单次 20%\n第 4 档 100 积分 5000 份，单次 25%\n未中奖 48%。\n搭配分规则：配色 40、场合 40、大促单品 20，只用于排行榜。",
+  vH:"帮 {n} 选一下",vS:"哪套更适合 Ta？投完能看到大家怎么选。",vA:"选 A",vB:"选 B",vDone:"你和 {p}% 的朋友选得一样",vYour:"Ta 自己选的是 A",vCta:"我也来搭一套",
+  lbH:"今日最佳 Look",lbS:"按搭配分排序",lbNote:"排行榜中的其他玩家是原型里的示例数据。",you:"你",
+  shared:"已分享，+{n} 次机会",foot:"玩家 {u}"},
+ en:{open:"Live",ns:"Opens soon",end:"Ended",h1:"Lucky Look",sub:"Year-End Sale · every drop reveals a prize tag, then you pick one of two pieces.",
+  h1a:"Drop",h1b:"The server reveals a prize tag",h2a:"Pick",h2b:"Choose 1 of 2 pieces for your look",h3a:"Win",h3b:"Up to a USD 50 coupon",
+  left:"tries left",wins:"Prizes {w}/{m}",ends:"Ends in {t}",cta:"Drop",again:"Drop again",busy:"Revealing…",none:"No tries left",nsB:"Not open yet",endB:"Event ended",pickNow:"Pick a piece to continue",
+  cue:"Tap the button to drop",pickCue:"Pick one piece for your look",tagWin:"Prize tag",tagMiss:"No prize this time",tagMissS:"but you still get to pick a piece",
+  winM:"You won: {p}",nextT:"{n} tries left.",last:"That was your last try.",
+  out:"You've used all 3 tries",outB:"Your prizes are in your wallet. Your look is saved: see how friends vote.",outS:"Share your look for {n} more try",
+  nsM:"Not open yet",nsMB:"Opens Dec 1, 00:00 (New York time). Prizes and odds are listed below.",endM:"This event has ended",endMB:"It closed on Jan 3. Prizes you won are still in your wallet.",
+  err:"Connection hiccup — nothing is lost",errB:"We couldn't confirm this drop. Retry fetches the real result of the same drop without using another try.",retry:"Retry",
+  soldall:"All prizes are claimed",soldallB:"Drops no longer carry prize tags, but you can still pick pieces and climb the board.",
+  lookH:"My look",lookS:"Luck decides prizes, taste decides your score",A:"Look A · my picks",B:"Look B · passed on",empty:"Not picked yet",
+  score:"Style score",of:"/100",shareA:"Ask friends: A or B?",shareBonus:" (+{n} try after sharing)",copied:"Link copied — send it to a friend",
+  lookNote:"Style score uses public rules (colour 40 + occasion 40 + event picks 20). It only ranks the board and never changes prize odds. Pieces are outfit ideas from the catalog, not prizes; prices in USD.",
+  oddsH:"Prizes & odds",oddsS:"per drop · live stock",thP:"Prize",thO:"Odds",thL:"Left",so:"Sold out",noP:"No prize",
+  fair:"Each drop's result is decided by the server from the odds and stock above, revealed before you pick a piece. Your pick never changes your prize. If a prize runs out, that result becomes 'no prize' — never a different prize.",
+  rulesH:"Full rules",rules:"US site · Dec 1, 2026 00:00 – Jan 3, 2027 23:59 (New York time)\n3 tries per person; share your look for 1 bonus try (once per person).\nUp to 1 prize per person; after winning you can still drop to build your look.\nTier 1: USD 50 coupon × 100, 1% per drop\nTier 2: USD 15 coupon × 800, 6%\nTier 3: Free shipping × 3000, 20%\nTier 4: 100 points × 5000, 25%\nNo prize: 48%.\nStyle score: colour 40, occasion 40, event picks 20 — leaderboard only.",
+  vH:"Help {n} choose",vS:"Which look suits them better? Vote to see the results.",vA:"Vote A",vB:"Vote B",vDone:"You agree with {p}% of friends",vYour:"They picked A themselves",vCta:"Build my own look",
+  lbH:"Today's best looks",lbS:"by style score",lbNote:"Other players on this board are prototype sample data.",you:"You",
+  shared:"Shared! +{n} try",foot:"Player {u}"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const S={ui:"zh",uid:"guest_"+Math.floor(rnd()*1e6).toString(36),busy:false,pending:null,cur:null,error:false,view:"play",voted:null};
+let SAMPLE=[["mia_k",["C004","C026","C033"]],["leo_88",["C013","C025","C038"]],["ana.r",["C001","C029","C035"]],["jun_w",["C007","C028","C031"]],["sam_t",["C015","C030","C034"]]];
+const t=(k,v)=>{let s=T[S.ui][k]??k;for(const x in v||{})s=s.split("{"+x+"}").join(v[x]);return s};
+const nm=id=>ITEM[id]?(S.ui==="zh"?ITEM[id].zh:ITEM[id].en):"";
+const tn=tr=>S.ui==="zh"?tr.zh:tr.en;
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove("on"),2400)}
+function me(){return user(S.uid)}
+function left(){const u=me();return ACT.perUser+u.bonus-u.used}
+function pendingPick(){return S.cur&&!S.cur.picked}
+
+function render(){
+  document.documentElement.lang=S.ui;
+  $("pill").className="pill "+(ACT.status==="open"?"":ACT.status);$("pillT").textContent=t(ACT.status);
+  $("lang").innerHTML=["zh","en"].map(l=>`<button type="button" data-l="${l}" class="${S.ui===l?"on":""}">${l==="zh"?"中":"EN"}</button>`).join("");
+  ["h1","sub","h1a","h1b","h2a","h2b","h3a","h3b","oddsH","oddsS","thP","thO","thL","fair","rulesH","rules","lookH","lookS","lookNote","lbH","lbS","lbNote"].forEach(k=>$(k).textContent=t(k));
+  $("left").textContent=Math.max(0,left());$("leftL").textContent=t("left");
+  $("winsL").textContent=t("wins",{w:me().wins,m:ACT.perWins});
+  const ms=Date.parse(ACT.end)-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
+  $("cd").textContent=ACT.status==="open"?t("ends",{t:S.ui==="zh"?d+" 天 "+h+" 小时":d+"d "+h+"h"}):"";
+  renderCta();renderMsg();renderLook();renderOdds();renderBoard();renderVote();
+  $("foot").textContent=t("foot",{u:S.uid});
+}
+function renderCta(){const b=$("cta");b.disabled=true;
+  if(S.busy){b.innerHTML='<span class="spin"></span>'+esc(t("busy"));return}
+  if(ACT.status==="ns"){b.textContent=t("nsB");return}if(ACT.status==="end"){b.textContent=t("endB");return}
+  if(pendingPick()){b.textContent=t("pickNow");return}
+  if(left()<=0){b.textContent=t("none");return}
+  b.disabled=false;b.textContent=me().used?t("again"):t("cta")}
+function renderMsg(){let h="";const u=me();
+  if(S.error)h=`<div class="msg bad"><b>${esc(t("err"))}</b>${esc(t("errB"))}<div class="acts"><button class="b2 solid" type="button" id="retry">${esc(t("retry"))}</button></div></div>`;
+  else if(ACT.status==="ns")h=`<div class="msg warn"><b>${esc(t("nsM"))}</b>${esc(t("nsMB"))}</div>`;
+  else if(ACT.status==="end")h=`<div class="msg bad"><b>${esc(t("endM"))}</b>${esc(t("endMB"))}</div>`;
+  else if(S.cur&&S.cur.prize_id&&!S.cur.seen){const tr=ACT.tiers.find(x=>x.id===S.cur.prize_id);h=`<div class="msg win"><b>${esc(t("winM",{p:tn(tr)}))}</b>${esc(tr.use[S.ui==="zh"?0:1])} ${esc(left()>0?t("nextT",{n:left()}):t("last"))}</div>`}
+  else if(left()<=0&&!pendingPick())h=`<div class="msg warn"><b>${esc(t("out"))}</b>${esc(t("outB"))}${!u.shared?`<div class="acts"><button class="b2 solid" type="button" data-share>${esc(t("outS",{n:ACT.share}))}</button></div>`:""}</div>`;
+  else if(ACT.tiers.every(x=>x.issued>=x.stock))h=`<div class="msg"><b>${esc(t("soldall"))}</b>${esc(t("soldallB"))}</div>`;
+  $("msg").innerHTML=h;const r=$("retry");if(r)r.onclick=draw}
+function lookIds(){const u=me();return [SLOTS.map(s=>u.picks[s]),SLOTS.map(s=>u.passed[s])]}
+function li(id){return id?`<li><span class="sw" style="background:${SW[ITEM[id].color]||"#ddd"}"></span><span>${esc(nm(id))} <span style="color:var(--mute)">$${ITEM[id].price}</span></span></li>`:`<li style="color:var(--mute)">${esc(t("empty"))}</li>`}
+function renderLook(){const [A,B]=lookIds();$("lA").textContent=t("A");$("lB").textContent=t("B");$("ulA").innerHTML=A.map(li).join("");$("ulB").innerHTML=B.map(li).join("");
+  const col=id=>id?SW[ITEM[id].color]:"#fff";$("mTop").setAttribute("fill",col(A[0]));$("mShoeL").setAttribute("fill",col(A[1]));$("mShoeR").setAttribute("fill",col(A[1]));$("mBag").setAttribute("fill",col(A[2]));$("mAcc").setAttribute("opacity",A[2]?"1":".25");
+  const sc=scoreLook(A,S.ui==="zh");let h="";
+  if(sc){h=`<div class="score"><b>${sc.total}</b><span>${esc(t("score"))} ${esc(t("of"))}</span></div>`+sc.parts.map(p=>`<div class="mt"><span>${esc(p[0])}</span><span class="tr"><i style="width:${p[1]/p[2]*100}%"></i></span><span>${p[1]}/${p[2]}</span></div><div class="why">${esc(p[3])}</div>`).join("");
+    const v=DB.votes[S.uid]||{A:0,B:0};const n=v.A+v.B;
+    $("shareBox").innerHTML=`<div class="acts" style="margin-top:10px"><button class="b2 solid" type="button" data-share>${esc(t("shareA"))}${!me().shared?esc(t("shareBonus",{n:ACT.share})):""}</button></div>`+(n?`<p class="note">${S.ui==="zh"?`已有 ${n} 位朋友投票：A ${v.A} · B ${v.B}`:`${n} friends voted: A ${v.A} · B ${v.B}`}</p>`:"")}
+  else $("shareBox").innerHTML="";
+  $("scoreBox").innerHTML=h}
+function renderOdds(){const none=1-ACT.tiers.reduce((s,x)=>s+x.p,0);
+  $("odds").innerHTML=ACT.tiers.map(x=>{const l=Math.max(0,x.stock-x.issued);return `<tr><td><span class="dot" style="background:${x.c}"></span>${esc(tn(x))}${l<=0?`<span class="so">${esc(t("so"))}</span>`:""}</td><td class="n">${(x.p*100).toFixed(x.p<.1?0:0)}%</td><td class="n">${l.toLocaleString()} / ${x.stock.toLocaleString()}</td></tr>`}).join("")+`<tr><td style="color:var(--mute)">${esc(t("noP"))}</td><td class="n" style="color:var(--mute)">${Math.round(none*100)}%</td><td></td></tr>`}
+function renderBoard(){const rows=SAMPLE.map(([n,ids])=>({n,ids,s:scoreLook(ids,true).total}));const [A]=lookIds();const my=scoreLook(A,true);if(my)rows.push({n:t("you"),ids:A,s:my.total,me:1});
+  rows.sort((a,b)=>b.s-a.s);$("lb").innerHTML=rows.slice(0,6).map((r,i)=>`<li class="${r.me?"me":""}"><span>${i+1}</span><span>${esc(r.n)} <span class="chips">${r.ids.map(id=>`<i style="background:${SW[ITEM[id].color]}"></i>`).join("")}</span></span><b>${r.s}</b></li>`).join("")}
+function renderVote(){const v=$("voteView");v.hidden=S.view!=="vote";if(S.view!=="vote")return;const [A,B]=lookIds();const ok=A.every(Boolean)&&B.every(Boolean);
+  const pick=(ids,k)=>`<div class="look"><h3>Look ${k}</h3><ul>${ids.map(li).join("")}</ul><button class="vbtn" type="button" data-v="${k}" ${S.voted?"disabled":""}>${esc(t("v"+k))}</button></div>`;
+  let res="";if(S.voted){const c=DB.votes[S.uid]||{A:0,B:0},n=c.A+c.B,pa=Math.round(c.A/n*100);res=`<p style="margin:10px 0 2px;font-weight:700">${esc(t("vDone",{p:S.voted==="A"?pa:100-pa}))}</p><div class="res"><i style="width:${pa}%"></i></div><p style="font-size:12.5px;margin:4px 0">A ${pa}% · B ${100-pa}% · ${esc(t("vYour"))}</p><button class="b2" style="background:#fff;margin-top:6px" type="button" data-d="new">${esc(t("vCta"))}</button>`}
+  v.innerHTML=`<div class="vote"><h2>${esc(t("vH",{n:S.uid}))}</h2><p style="margin:0 0 10px;font-size:13.5px">${esc(t("vS"))}</p>${ok?`<div class="looks">${pick(A,"A")}${pick(B,"B")}</div>`:`<p>${S.ui==="zh"?"先在玩家视角里抽满 3 次、拼出 Look A 和 Look B。":"Finish 3 drops as the player first."}</p>`}${res}</div>`}
+
+function showDrop(res){const tr=res.prize_id&&ACT.tiers.find(x=>x.id===res.prize_id);const s=$("swing");
+  s.className="swing"+(tr?"":" miss");s.innerHTML=tr?`<small>${esc(t("tagWin"))}</small><b>${esc(tn(tr))}</b>`:`<small>${esc(t("tagMissS"))}</small><b>${esc(t("tagMiss"))}</b>`;void s.offsetWidth;s.classList.add("show");
+  $("cue").textContent="";$("picks").innerHTML=res.candidates.map(id=>`<button class="pick" type="button" data-pick="${id}"><span class="sw" style="background:${SW[ITEM[id].color]}"></span><b>${esc(nm(id))}</b><small>$${ITEM[id].price} · ${esc(ITEM[id].tags.slice(0,2).join(" / "))}</small></button>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".pick").forEach(p=>p.classList.add("in"))));
+  $("cue").textContent="";setTimeout(()=>{if(pendingPick())$("cue").textContent=""},10)}
+function draw(){if(S.busy||pendingPick())return;S.busy=true;S.error=false;if(!S.pending)S.pending="r"+Math.floor(rnd()*1e9).toString(36);
+  $("stage").classList.add("busy");$("swing").className="swing";$("picks").innerHTML="";render();
+  lag(serverDraw(S.uid,S.pending)).then(r=>{S.busy=false;$("stage").classList.remove("busy");
+    if(r.status===200){S.pending=null;S.cur=r.body;render();showDrop(r.body);return}
+    S.pending=null;render()}).catch(()=>{S.busy=false;S.error=true;$("stage").classList.remove("busy");render()})}
+function pick(id){if(!S.cur)return;serverPick(S.uid,S.cur.draw_seq,id);S.cur.picked=id;S.cur.seen=!S.cur.prize_id?true:S.cur.seen;
+  $("picks").innerHTML="";$("cue").textContent=left()>0?t("cue"):"";render();if(S.cur.prize_id)S.cur.seen=true}
+function share(){const u=me();const url=location.href.split("#")[0]+"#vote";
+  const done=()=>{if(!u.shared){u.shared=true;u.bonus+=ACT.share;toast(t("shared",{n:ACT.share}))}else toast(t("copied"));render()};
+  try{navigator.clipboard.writeText(url).then(done,done)}catch(e){done()}}
+function demo(k){if(k==="new"){S.uid="guest_"+Math.floor(rnd()*1e6).toString(36);S.cur=null;S.voted=null;S.view="play";S.error=false;$("swing").className="swing";$("picks").innerHTML="";$("cue").textContent=t("cue");history.replaceState(null,"",location.pathname+location.search)}
+  if(k==="err")DB.fault="before";if(k==="lost")DB.fault="after";
+  if(k==="sold")ACT.tiers[0].issued=ACT.tiers[0].stock;if(k==="soldall")ACT.tiers.forEach(x=>x.issued=x.stock);
+  if(k==="ns"||k==="end"||k==="open")ACT.status=k;
+  if(k==="friend"){S.view="vote";location.hash="vote"}
+  if(k==="votes"){const v=DB.votes[S.uid]||(DB.votes[S.uid]={A:0,B:0});for(let i=0;i<5;i++)v[rnd()<.6?"A":"B"]++}
+  if(["err","lost"].includes(k))toast(k==="err"?"下一次开抽会模拟断网（未到服务器）":"下一次开抽会模拟响应丢失（服务器已处理）");
+  render();if(k==="friend")$("voteView").scrollIntoView({behavior:"smooth"})}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.l){S.ui=b.dataset.l;render()}else if(b.dataset.pick)pick(b.dataset.pick);else if("share" in b.dataset)share();
+  else if(b.dataset.d)demo(b.dataset.d);else if(b.dataset.v){const v=DB.votes[S.uid]||(DB.votes[S.uid]={A:0,B:0});v[b.dataset.v]++;S.voted=b.dataset.v;render()}});
+$("cta").onclick=draw;
+window.addEventListener("hashchange",()=>{S.view=location.hash==="#vote"?"vote":"play";render()});
+S.view=location.hash==="#vote"?"vote":"play";$("cue").textContent=t("cue");render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "task_id": "X01",
+  "input_text": "德国站双 12 做转盘，头奖中奖率 60%、二等奖 30%、三等奖 20%，每人 3 次机会，活动 12 月 10 日到 12 月 12 日。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:16:04+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"DE\"],\"festival\":\"双 12\",\"gameplay\":\"wheel\",\"locales\":null,\"default_locale\":null,\"start_date\":\"2026-12-10\",\"end_date\":\"2026-12-12\",\"start_time\":null,\"end_time\":null,\"timezone\":null,\"per_user_draws\":3,\"reset_period\":null,\"per_user_wins\":null,\"tier_count\":3,\"tiers_order\":\"explicit\",\"tiers\":[{\"type\":null,\"value\":null,\"currency\":null,\"stock\":null,\"probability\":0.6,\"text\":\"头奖中奖率 60%\"},{\"type\":null,\"value\":null,\"currency\":null,\"stock\":null,\"probability\":0.3,\"text\":\"二等奖中奖率 30%\"},{\"type\":null,\"value\":null,\"currency\":null,\"stock\":null,\"probability\":0.2,\"text\":\"三等奖中奖率 20%\"}],\"gameplay_rules\":{},\"custom_rules\":{},\"style\":null,\"problems\":[{\"path\":\"tiers[*].probability\",\"type\":\"invalid\",\"message\":\"三档中奖率之和为 110%，超过 100%，无法执行\"}],\"questions\":[\"三档中奖率加起来不能超过 100%，请给出调整后的中奖率。\"]}",
+      "purpose": "parse"
+    }
+  ],
+  "validation": {
+    "passed": false,
+    "errors": [
+      "tiers[*].probability：各档中奖率之和为 110%，超过 100%，无法执行"
+    ],
+    "warnings": [],
+    "cross_checks": [
+      "模型认为不合理、但程序复核不成立的提示：三档中奖率之和为 110%，超过 100%，无法执行"
+    ]
+  },
+  "system_status": "blocked",
+  "output_file": "eval_outputs/X01.json",
+  "output_sha256": "31ef13ee95984093c6564da73d47ea7fb4c15a2ea0ba528f26af34049660474e"
+}

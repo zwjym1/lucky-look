@@ -1,0 +1,27 @@
+{
+  "task_id": "G03",
+  "input_text": "给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:15:07+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"US\"],\"festival\":\"黑五\",\"gameplay\":\"scratch\",\"locales\":null,\"default_locale\":null,\"start_date\":\"2026-11-27\",\"end_date\":\"2026-11-30\",\"start_time\":\"00:00\",\"end_time\":null,\"timezone\":\"America/New_York\",\"per_user_draws\":2,\"reset_period\":\"daily\",\"per_user_wins\":1,\"tier_count\":3,\"tiers_order\":\"listed\",\"tiers\":[{\"type\":\"coupon\",\"value\":50,\"currency\":\"USD\",\"stock\":100,\"probability\":null,\"text\":\"50 美元券 100 张\"},{\"type\":\"coupon\",\"value\":10,\"currency\":\"USD\",\"stock\":500,\"probability\":null,\"text\":\"10 美元券 500 张\"},{\"type\":\"free_shipping\",\"value\":1,\"currency\":null,\"stock\":2000,\"probability\":null,\"text\":\"免邮券 2000 张\"}],\"gameplay_rules\":{},\"custom_rules\":{},\"style\":null,\"problems\":[],\"questions\":[]}",
+      "purpose": "parse"
+    },
+    {
+      "called_at": "2026-12-08T21:15:11+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"Lucky Look\",\n      \"subtitle\": \"Reveal your tag, then pick one piece to build a look — friends vote Look A vs Look B.\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"I just built a look in Lucky Look — come vote for Look A or Look B!\",\n      \"rules\": \"Runs 2026-11-27 00:00 – 2026-11-30 23:59 (America/New_York).\\n2 tries per person per day (resets at midnight local time); up to 1 prize per person.\\nTier 1: USD 50 coupon — 100 in total, 1.54% per try.\\nTier 2: USD 10 coupon — 500 in total, 7.69% per try.\\nTier 3: Free shipping — 2000 in total, 30.77% per try.\\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No tag this time — thanks for styling with us. Come back for another draw and another look.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_50\": {\n      \"en\": \"USD 50 coupon\"\n    },\n    \"T2_COUPON_10\": {\n      \"en\": \"USD 10 coupon\"\n    },\n    \"T3_FREESHIP\": {\n      \"en\": \"Free shipping\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"bold-retail-night modern-editorial warm-contrast tag-led\",\n    \"primary\": \"#F2B705\",\n    \"secondary\": \"#E4572E\",\n    \"background\": \"#12100E\",\n    \"text\": \"#FFF8EC\",\n    \"motifs\": [\n      \"price tags\",\n      \"hangers\",\n      \"spotlight glow\",\n      \"confetti\"\n    ]\n  }\n}",
+      "purpose": "copy"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "generated",
+  "output_file": "eval_outputs/G03.json",
+  "output_sha256": "56503a975141df250e821b76a4b9f5555aee22365890f75409895c18f2eb4049"
+}

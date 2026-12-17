@@ -1,0 +1,138 @@
+{
+  "task_id": "G07",
+  "input_text": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "sg_quiz_20261208",
+    "source_prompt": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
+    "gameplay": "quiz",
+    "region": "SG",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-12-08T00:00:00+08:00",
+      "end": "2026-12-10T23:59:59+08:00",
+      "timezone": "Asia/Singapore"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_30",
+        "probability": 0.0667,
+        "stock_total": 200,
+        "reward": {
+          "type": "coupon",
+          "value": 30,
+          "currency": "SGD"
+        },
+        "i18n": {
+          "en": {
+            "name": "SGD 30 coupon"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event."
+        }
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "probability": 0.3333,
+        "stock_total": 1000,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping"
+          }
+        },
+        "display": {
+          "color": "#C2185B"
+        },
+        "usage": {
+          "zh": "免邮券已放入券包，下一单可用。",
+          "en": "A free-shipping voucher is in your wallet for your next order."
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "share_bonus_draws": 1,
+      "quiz_questions": 5
+    },
+    "festival": "会员日",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "time_window.timezone",
+        "value": "Asia/Singapore",
+        "reason": "需求没写城市或时区，按站点默认时区 Asia/Singapore"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.0667 / 0.3333",
+        "reason": "需求没有给中奖率，按各档库存占比分配，整体中奖率约 40%，各档预计在约 3000 次参与后同步发完"
+      }
+    ],
+    "copy": {
+      "en": {
+        "title": "Lucky Look",
+        "subtitle": "Draw a tag, style a look with a piece from the catalogue, then let friends vote for their favourite.",
+        "cta": "Draw a tag",
+        "share_text": "I just styled a look — come vote for your favourite and build one of your own.",
+        "rules": "Runs 2026-12-08 00:00 – 2026-12-10 23:59 (Asia/Singapore).\n1 tries per person for the whole event; no limit on prizes.\nShare once to unlock 1 bonus try.\nTier 1: SGD 30 coupon — 200 in total, 6.67% per try.\nTier 2: Free shipping — 1000 in total, 33.33% per try.\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No tag this time — your outfit idea still gets its moment, so share it and see how the votes land."
+        }
+      }
+    },
+    "theme": {
+      "style": "clean-editorial, soft-neutral, catalogue-minimal, warm-modern",
+      "primary": "#2F5D50",
+      "secondary": "#E8B04B",
+      "background": "#FBF7F2",
+      "text": "#1F2A2E",
+      "rtl": false,
+      "motifs": [
+        "hanging prize tags",
+        "outfit pair cards",
+        "thin outline stitching",
+        "rounded corner frames"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G07.json"
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "G07",
+  "input_text": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:15:47+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"SG\"],\"festival\":\"会员日\",\"gameplay\":\"quiz\",\"locales\":[\"en\"],\"default_locale\":null,\"start_date\":\"2026-12-08\",\"end_date\":\"2026-12-10\",\"start_time\":null,\"end_time\":null,\"timezone\":null,\"per_user_draws\":1,\"reset_period\":\"none\",\"per_user_wins\":\"unlimited\",\"tier_count\":2,\"tiers_order\":\"explicit\",\"tiers\":[{\"type\":\"coupon\",\"value\":30,\"currency\":\"SGD\",\"stock\":200,\"probability\":null,\"text\":\"30 新加坡元券 200 张\"},{\"type\":\"free_shipping\",\"value\":1,\"currency\":null,\"stock\":1000,\"probability\":null,\"text\":\"免邮 1000 张\"}],\"gameplay_rules\":{\"share_bonus_draws\":1},\"custom_rules\":{\"quiz_questions\":5},\"style\":null,\"problems\":[],\"questions\":[]}",
+      "purpose": "parse"
+    },
+    {
+      "called_at": "2026-12-08T21:15:50+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"Lucky Look\",\n      \"subtitle\": \"Draw a tag, style a look with a piece from the catalogue, then let friends vote for their favourite.\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"I just styled a look — come vote for your favourite and build one of your own.\",\n      \"rules\": \"Runs 2026-12-08 00:00 – 2026-12-10 23:59 (Asia/Singapore).\\n1 tries per person for the whole event; no limit on prizes.\\nShare once to unlock 1 bonus try.\\nTier 1: SGD 30 coupon — 200 in total, 6.67% per try.\\nTier 2: Free shipping — 1000 in total, 33.33% per try.\\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No tag this time — your outfit idea still gets its moment, so share it and see how the votes land.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_30\": {\n      \"en\": \"SGD 30 coupon\"\n    },\n    \"T2_FREESHIP\": {\n      \"en\": \"Free shipping\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"clean-editorial, soft-neutral, catalogue-minimal, warm-modern\",\n    \"primary\": \"#2F5D50\",\n    \"secondary\": \"#E8B04B\",\n    \"background\": \"#FBF7F2\",\n    \"text\": \"#1F2A2E\",\n    \"motifs\": [\n      \"hanging prize tags\",\n      \"outfit pair cards\",\n      \"thin outline stitching\",\n      \"rounded corner frames\",\n      \"soft paper texture\"\n    ]\n  }\n}",
+      "purpose": "copy"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "generated",
+  "output_file": "eval_outputs/G07.json",
+  "output_sha256": "f489642dd8418c0ce8abd27f2a34c2d30977b8ddc5ecf458495d107a4d7273f8"
+}

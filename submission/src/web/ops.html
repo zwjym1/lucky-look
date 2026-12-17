@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运营台 · 搭出好运</title>
+<style>
+:root{--bg:#F6F2EC;--card:#FFFFFF;--ink:#2B211B;--mute:#7A6B60;--line:#E7DDD2;--brand:#6B4A35;--brand2:#A9805F;--ok:#1E7D4F;--okbg:#E5F3EA;--bad:#B3261E;--badbg:#FCE8E6;--warn:#8A5A00;--warnbg:#FFF2D6;--ai:#3D5AFE;--aibg:#EBEEFF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:var(--brand);color:#fff}
+.top h1{font-size:17px;margin:0;font-weight:800}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.16)}
+.chip i{width:8px;height:8px;border-radius:50%;background:#7CE0A3}.chip.off i{background:#FF9A8F}
+.top a{color:#fff;font-size:13px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;padding:16px 20px 40px;max-width:1440px;margin:0 auto}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{font-weight:400;color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:84px;resize:vertical;background:#FFFDFB;font-size:15px}
+textarea:focus,input:focus{outline:2px solid var(--brand2);outline-offset:1px}
+.ex{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ex button{border:1px dashed var(--brand2);background:#FFFAF5;border-radius:8px;padding:4px 8px;font-size:12px;color:var(--brand);text-align:start}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:800;background:var(--brand);color:#fff;min-height:40px}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 12px;font-size:12px}
+.steps span{padding:3px 9px;border-radius:999px;background:#F1EAE2;color:var(--mute)}
+.steps span.done{background:var(--okbg);color:var(--ok);font-weight:700}.steps span.cur{background:var(--ink);color:#fff;font-weight:700}.steps span.stop{background:var(--badbg);color:var(--bad);font-weight:700}
+.banner{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13.5px}
+.banner b{display:block;margin-bottom:2px}
+.banner.ok{background:var(--okbg);color:#145c39}.banner.bad{background:var(--badbg);color:#8c1d16}.banner.warn{background:var(--warnbg);color:#6b4600}.banner.ai{background:var(--aibg);color:#22318f}
+.banner ul{margin:4px 0 0;padding-inline-start:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+@media(max-width:1180px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:start;font-weight:600;color:var(--mute);font-size:12px;padding:4px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid #F1EAE2;vertical-align:top}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:13px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;word-break:break-word}
+.assumed{background:#FFF2D6;border-radius:5px;padding:0 4px;box-shadow:inset 0 -2px 0 #E8B54A}
+.tagA{display:inline-block;font-size:11px;font-weight:800;color:var(--warn);background:var(--warnbg);border-radius:5px;padding:0 5px;margin-inline-start:4px}
+.del{background:#FCE8E6;text-decoration:line-through;color:#8c1d16;border-radius:4px;padding:0 3px}
+.add{background:#E5F3EA;color:#145c39;border-radius:4px;padding:0 3px;font-weight:700}
+.summary{white-space:pre-line;font-size:13.5px;background:#FFFAF5;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.phone{width:340px;height:640px;border:10px solid #1d1714;border-radius:34px;overflow:hidden;background:#fff;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.phone iframe{width:100%;height:100%;border:0}
+details summary{cursor:pointer;font-weight:700;color:var(--brand)}
+pre{background:#1d1714;color:#F3E9DF;border-radius:10px;padding:10px;font-size:12px;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-all}
+.jsoned{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:260px}
+.bar{height:8px;border-radius:8px;background:#F1EAE2;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--brand2)}
+.big{font-size:24px;font-weight:800}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.stat div{background:#FFFAF5;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat small{color:var(--mute);display:block;font-size:12px}
+.vlist li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #F1EAE2;font-size:13px}
+.vlist{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.vlist .live{background:var(--okbg);border-radius:8px}
+.vlist .meta{color:var(--mute);font-size:12px}
+input[type=text],input[type=number]{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;min-height:38px;background:#fff;width:100%}
+.mini{font-size:12px;color:var(--mute)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;transform:translateY(16px);opacity:0;visibility:hidden;transition:all .3s;max-width:420px;z-index:9}
+.toast.on{transform:none;opacity:1;visibility:visible}
+.empty{color:var(--mute);text-align:center;padding:24px 8px}
+#dryrunCard{margin:16px 0 0;background:#FFFAF5}
+.dry-form label{flex:1 1 105px}
+.dry-form button{align-self:end}
+.dry-metrics{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr))}
+.dry-metrics .big{font-size:20px;overflow-wrap:anywhere}
+#dryrunChart{margin:12px 0 8px}
+#dryrunChart svg{display:block;width:100%;height:auto;font-family:inherit}
+.dry-legend{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.dry-legend li{display:flex;align-items:center;gap:5px;overflow-wrap:anywhere}
+.dry-legend i{width:9px;height:9px;border-radius:50%;flex:none}
+.dry-neutral{background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>搭出好运 · 运营台</h1>
+  <span class="chip" id="aiChip"><i></i><span id="aiTxt">AI</span></span>
+  <span class="chip" id="liveChip">当前生效：—</span>
+  <span class="sp"></span>
+  <a href="/play" target="_blank" rel="noopener">打开消费者页 ↗</a>
+</header>
+
+<main class="wrap">
+<section>
+  <div class="card">
+    <h2>一句话 <small>AI 只出草稿；程序校验通过、运营确认后才会生效</small></h2>
+    <div class="tabs" id="tabs">
+      <button type="button" data-k="generate" class="on">新建活动</button>
+      <button type="button" data-k="modify">修改当前活动</button>
+      <button type="button" data-k="reuse">复用到其他站点 / 节点</button>
+    </div>
+    <textarea id="text" aria-label="一句话需求" placeholder="例如：给中东站做一个年末大促抽吊牌活动，四档奖品，每人 3 次机会、最多中 1 次，阿拉伯语和英语"></textarea>
+    <div class="ex" id="examples"></div>
+    <div class="row"><button class="btn" id="go" type="button">生成草稿</button><span class="mini" id="goHint"></span></div>
+  </div>
+
+  <div class="card" id="draftCard" hidden>
+    <h2><span id="dTitle">草稿</span> <small id="dMeta"></small></h2>
+    <div class="steps" id="steps"></div>
+    <div id="dBanners"></div>
+    <div class="grid2">
+      <div>
+        <div id="diffBox"></div>
+        <h3 style="font-size:14px;margin:12px 0 6px">规则摘要（程序按配置生成，与配置逐字一致）</h3>
+        <div class="summary" id="sum"></div>
+        <h3 style="font-size:14px;margin:14px 0 6px">配置要点 <span class="tagA">系统补全</span> <span class="mini">= 需求没说、由系统补上的参数</span></h3>
+        <dl class="kv" id="kv"></dl>
+        <h3 style="font-size:14px;margin:14px 0 6px">奖品档位</h3>
+        <div class="scroll"><table><thead><tr><th>档位</th><th>奖品</th><th class="n">中奖率</th><th class="n">库存</th></tr></thead><tbody id="tierRows"></tbody></table></div>
+        <h3 style="font-size:14px;margin:14px 0 6px">补全声明 assumptions</h3>
+        <div class="scroll"><table><thead><tr><th>字段</th><th>补全为</th><th>原因</th></tr></thead><tbody id="asmRows"></tbody></table></div>
+        <details style="margin-top:12px"><summary>高级：直接编辑配置 JSON（改完会重新校验，并记为人工修改）</summary>
+          <textarea class="jsoned" id="json" spellcheck="false" aria-label="配置 JSON"></textarea>
+          <div class="row" style="margin-top:6px"><button class="btn ghost" type="button" id="applyJson">应用修改并重新校验</button><span class="mini" id="jsonMsg"></span></div>
+        </details>
+        <details style="margin-top:10px"><summary>AI 调用日志（模型原始输出）</summary><pre id="calls"></pre></details>
+      </div>
+      <div>
+        <div class="mini" style="text-align:center;margin-bottom:6px">消费者页预览（草稿，未生效）</div>
+        <div class="phone"><iframe id="pv" title="消费者页预览"></iframe></div>
+      </div>
+    </div>
+    <section class="card" id="dryrunCard" aria-labelledby="dryrunTitle" hidden>
+      <h2 id="dryrunTitle">上线前预演 <small>用同一套发奖规则模拟用户参与，不写入任何数据</small></h2>
+      <form class="row dry-form" id="dryrunForm" novalidate>
+        <label><span class="mini">模拟用户数</span><input type="number" id="dryrunUsers" min="100" max="200000" value="10000"></label>
+        <label><span class="mini" id="dryrunDrawsLabel">每人尝试次数</span><input type="number" id="dryrunDraws" min="1" max="20"></label>
+        <label id="dryrunDaily" hidden><span class="mini">回访比例（%）</span><input type="number" id="dryrunReturn" min="0" max="100" step="any" value="50"></label>
+        <button class="btn" id="dryrunGo" type="submit">开始预演</button>
+      </form>
+      <p class="mini">预演从草稿设定的库存开始。分享奖励次数、免邮与礼品金额未计入。</p>
+      <p class="mini" id="dryrunEditHint" role="status" hidden>请先应用 JSON 修改并重新校验。</p>
+      <div class="banner warn" id="dryrunStale" role="status" hidden>草稿已改动，请重新预演</div>
+      <div class="banner bad" id="dryrunError" role="alert" hidden></div>
+      <div id="dryrunResult" hidden>
+        <div class="stat dry-metrics" id="dryrunMetrics" aria-live="polite"></div>
+        <figure id="dryrunChart"><figcaption>剩余库存比例</figcaption><div id="dryrunPlot"></div><ul class="mini dry-legend" id="dryrunLegend"></ul></figure>
+        <div class="scroll"><table><thead><tr><th>奖品名</th><th class="n">库存</th><th class="n">发出</th><th>发完时间</th><th>成本</th></tr></thead><tbody id="dryrunTiers"></tbody></table></div>
+        <div id="dryrunWarnings"></div>
+      </div>
+    </section>
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button class="btn ghost" type="button" id="discard">放弃草稿</button>
+      <button class="btn ok" type="button" id="publish">确认生效</button>
+    </div>
+  </div>
+</section>
+
+<aside>
+  <div class="card">
+    <h2>实时数据 <small id="actId"></small></h2>
+    <div class="stat"><div><small>成功参与</small><span class="big" id="sTotal">0</span></div><div><small>参与人数</small><span class="big" id="sUsers">0</span></div></div>
+    <div class="scroll"><table><thead><tr><th>档位</th><th class="n">已发 / 库存</th></tr></thead><tbody id="sTiers"></tbody></table></div>
+    <div class="summary" id="liveSum" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h2>用户查询 <small>进行中修改前后对照同一用户</small></h2>
+    <div class="row"><input type="text" id="uid" placeholder="user_id，如 sim120000_u0001" aria-label="用户 ID" style="flex:1"><button class="btn ghost" type="button" id="uq">查询</button></div>
+    <div id="uOut" class="mini" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>版本历史 <small>回滚 = 用旧配置再发布一次，已发放与用户记录保留</small></h2>
+    <ul class="vlist" id="vers"></ul>
+  </div>
+
+  <div class="card">
+    <h2>测试与演示工具</h2>
+    <div class="row"><input type="number" id="simN" value="60" min="1" max="2000" aria-label="模拟用户数" style="width:110px"><span class="mini">个用户各参与</span><input type="number" id="simD" value="1" min="1" max="20" aria-label="每人次数" style="width:80px"><span class="mini">次</span><button class="btn ghost" id="sim" type="button">模拟参与</button></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" type="button" data-w="open">设为进行中</button>
+      <button class="btn ghost" type="button" data-w="not_started">设为未开始</button>
+      <button class="btn ghost" type="button" data-w="ended">设为已结束</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" type="button" data-f="before">下一次参与返回 503</button>
+      <button class="btn ghost" type="button" data-f="after">下一次响应丢失</button>
+      <button class="btn ghost" type="button" data-f="off">关闭故障</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" id="exp">导出最小配置（checker 用）</button></div>
+    <pre id="expOut" hidden></pre>
+  </div>
+</aside>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const S={mode:"generate",draft:null,state:null,busy:false};
+const EX={generate:["给中东站做一个年末大促幸运转盘，奖品分四档，头奖少而诱人，每人 3 次机会、最多中 1 次，主色调稳重一些，阿拉伯语和英语双语。","为美国站黑五做一个刮刮卡，口吻俏皮一点，50 美元券只有 100 张，其余是 5 美元券和免邮，每人每天刮 3 次。","法国站双 11 转盘，头奖中奖率 50%、二等奖 40%、三等奖 30%，人人有奖。","新加坡站会员日转盘，从周五开始，奖品和去年一样。"],
+  modify:["头奖库存再追加 30 份，其他不变。","从现在起每人改成 5 次机会。","活动延长到 12 月 31 日。"],
+  reuse:["把这个活动复制一份给沙特阿拉伯站，币种换成沙特里亚尔，时间和次数保持不变，阿拉伯语和英语。","复制一份给澳大利亚站，币种换成澳元，时间按悉尼时间。"]};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),3200)}
+async function api(method,path,body){const r=await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}return {status:r.status,body:j}}
+const pct=p=>(p*100<1?(p*100).toFixed(2):(p*100).toFixed(p*100<10?1:0))+"%";
+const RW={coupon:(r)=>`${r.value} ${r.currency} 优惠券`,product:r=>`到手价 ${r.value} ${r.currency} 指定商品`,points:r=>`${r.value} 积分`,free_shipping:()=>"免邮券",gift:()=>"小礼品"};
+const rw=r=>r&&RW[r.type]?RW[r.type](r):"—";
+const GP={wheel:"转盘",scratch:"刮刮卡",checkin:"签到",group_buy:"拼团",quiz:"测试导购",mystery_box:"盲盒",calendar:"倒数日历",assist:"好友助力"};
+
+function setMode(k){S.mode=k;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  $("examples").innerHTML=EX[k].map(t=>`<button type="button">${esc(t)}</button>`).join("");
+  $("go").textContent=k==="generate"?"生成草稿":k==="modify"?"生成修改草稿":"生成复用草稿";
+  $("text").placeholder=EX[k][0]}
+async function go(){const text=$("text").value.trim();if(!text||S.busy)return;S.busy=true;$("go").disabled=true;$("go").innerHTML='<span class="spin"></span>AI 解析中…';$("goHint").textContent="DeepSeek 理解需求 → 程序补全与校验 → 生成文案";
+  const r=await api("POST",S.mode==="generate"?"/ops/api/generate":"/ops/api/modify",{text}).catch(()=>({status:0,body:null}));
+  S.busy=false;$("go").disabled=false;setMode(S.mode);$("goHint").textContent="";
+  if(r.status!==200){toast((r.body&&r.body.message)||"请求失败");return}
+  S.draft=r.body;renderDraft();$("draftCard").scrollIntoView({behavior:"smooth",block:"start"})}
+function stepper(d){const ok=d.config&&d.check&&!d.check.errors.length;const stop=d.status==="blocked"||d.status==="clarification_required"||d.status==="failed";
+  const s=[["理解需求","done"],["补全默认值",stop?"stop":"done"],["程序校验",stop?"":ok?"done":"stop"],["运营预览",stop||!ok?"":d.published_version?"done":"cur"],["确认生效",d.published_version?"done":""]];
+  return s.map(([n,c])=>`<span class="${c}">${n}</span>`).join("")}
+function renderDraft(){const d=S.draft;$("draftCard").hidden=false;const kind={generate:"新建",modify:"修改",reuse:"复用",import:"导入"}[d.kind]||d.kind;
+  setDryrunDraft(d);
+  $("dTitle").textContent=`${kind}草稿`;$("dMeta").textContent=`${d.draft_id} · ${d.created_at}`;$("steps").innerHTML=stepper(d);
+  let h="";
+  if(d.status==="blocked")h+=`<div class="banner bad"><b>已拦截：这条需求不能直接生效</b><ul>${d.issues.map(i=>`<li><code>${esc(i.path)}</code> ${esc(i.message)}</li>`).join("")}</ul>${d.questions.length?`<div style="margin-top:6px">需要你确认：<ul>${d.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>`:""}</div>`;
+  if(d.status==="clarification_required")h+=`<div class="banner warn"><b>需求有歧义，系统没有硬猜，请先回答这些问题</b><ul>${d.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ul><div style="margin-top:6px" class="mini">发现的问题：${d.issues.map(i=>esc(i.message)).join("；")}</div></div>`;
+  if(d.status==="failed")h+=`<div class="banner bad"><b>AI 暂时没有生成结果</b>${esc((d.validation&&d.validation.errors||[]).join("；"))}</div>`;
+  if(d.config){const c=d.check||{errors:[],warnings:[]};
+    if(c.errors.length)h+=`<div class="banner bad"><b>校验未通过（${c.errors.length} 项），不能生效</b><ul>${c.errors.map(e=>`<li><code>${esc(e.path)}</code> ${esc(e.message)}</li>`).join("")}</ul></div>`;
+    else h+=`<div class="banner ok"><b>程序校验通过</b>概率之和、库存、时间与时区偏移、次数上限、币种与站点、语言一致性、补全声明均已检查。</div>`;
+    if(c.warnings.length)h+=`<div class="banner warn"><b>提示</b><ul>${c.warnings.map(e=>`<li><code>${esc(e.path)}</code> ${esc(e.message)}</li>`).join("")}</ul></div>`;
+    const cc=(d.validation&&d.validation.cross_checks)||[];if(cc.length)h+=`<div class="banner ai"><b>AI 结果的程序交叉核对</b><ul>${cc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+    if(d.manual_edits&&d.manual_edits.length)h+=`<div class="banner warn"><b>人工修改 ${d.manual_edits.length} 处</b>${d.manual_edits.map(m=>esc(m.path)).join("、")}</div>`;}
+  $("dBanners").innerHTML=h;
+  const cfg=d.config;$("publish").disabled=!cfg||(d.check&&d.check.errors.length>0)||!!d.published_version;$("publish").textContent=d.published_version?`已生效（v${d.published_version}）`:"确认生效";
+  if(!cfg){["diffBox","sum","kv","tierRows","asmRows"].forEach(k=>$(k).innerHTML="");$("pv").removeAttribute("src");$("json").value="";$("calls").textContent=callsText(d);return}
+  // 差异视图
+  const ch=(d.changes||[]).filter(c=>!/^(copy|no_prize|theme|ai|based_on|festival|style_request|activity_id|source_prompt)|\.i18n|\.display|\.usage/.test(c.path));
+  const other=(d.changes||[]).length-ch.length;
+  $("diffBox").innerHTML=d.base_config?`<h3 style="font-size:14px;margin:0 0 6px">修改前后差异 <span class="mini">${ch.length} 处规则字段${other?`，另有 ${other} 处文案/标识联动更新`:""}</span></h3><div class="scroll"><table><thead><tr><th>字段</th><th>修改前</th><th>修改后</th></tr></thead><tbody>${ch.map(c=>`<tr><td><code>${esc(c.path)}</code></td><td><span class="del">${esc(fmt(c.before))}</span></td><td><span class="add">${esc(fmt(c.after))}</span></td></tr>`).join("")||'<tr><td colspan="3" class="empty">规则字段没有变化</td></tr>'}</tbody></table></div>`:"";
+  $("sum").textContent=(d.summary&&d.summary.zh)||"";
+  const A=new Set((cfg.assumptions||[]).map(a=>a.path));const norm=x=>x.replace(/^tiers\[\d+\]/,"tiers[*]");
+  const has=p=>[...A].some(a=>a===p||p.startsWith(a+".")||norm(p)===a||norm(p).startsWith(a+"."));
+  const mark=(p,v)=>has(p)?`<span class="assumed">${esc(v)}</span><span class="tagA">系统补全</span>`:esc(v);
+  const lim=cfg.limits||{},tw=cfg.time_window||{};
+  $("kv").innerHTML=[["站点 region",mark("region",cfg.region)],["玩法 gameplay",mark("gameplay",`${cfg.gameplay}（${GP[cfg.gameplay]||"自定义"}）`)],["语言 locales",mark("locales",(cfg.locales||[]).join(" / "))],["默认语言",mark("default_locale",cfg.default_locale)],
+    ["时间",mark("time_window",`${tw.start} → ${tw.end}`)],["时区",mark("time_window.timezone",tw.timezone)],["每人次数",mark("limits.per_user_draws",lim.per_user_draws)],["重置周期",mark("limits.reset_period",lim.reset_period==="daily"?"每天重置":"整场累计")],
+    ["中奖上限",mark("limits.per_user_wins",lim.per_user_wins==null?"不限":`最多 ${lim.per_user_wins} 次`)],["玩法规则",Object.keys(cfg.gameplay_rules||{}).length?Object.entries(cfg.gameplay_rules).map(([k,v])=>mark("gameplay_rules."+k,`${k}=${v}`)).join("　"):"—"]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("tierRows").innerHTML=(cfg.tiers||[]).map((t,i)=>`<tr><td>${i+1} · <code>${esc(t.prize_id)}</code></td><td>${mark(`tiers[${i}].reward`,rw(t.reward))}</td><td class="n">${mark(`tiers[${i}].probability`,pct(t.probability))}</td><td class="n">${mark(`tiers[${i}].stock_total`,t.stock_total)}</td></tr>`).join("");
+  $("asmRows").innerHTML=(cfg.assumptions||[]).map(a=>`<tr><td><code>${esc(a.path)}</code></td><td>${esc(a.value)}</td><td>${esc(a.reason)}</td></tr>`).join("")||'<tr><td colspan="3" class="empty">没有补全项：需求里的信息都写全了</td></tr>';
+  $("pv").src="/play?preview="+encodeURIComponent(d.draft_id)+"&ui=zh&t="+Date.now();
+  $("json").value=JSON.stringify(cfg,null,2);$("jsonMsg").textContent="";$("calls").textContent=callsText(d)}
+function fmt(v){return v===null||v===undefined?"（无）":typeof v==="object"?JSON.stringify(v):String(v)}
+function callsText(d){return (d.calls||[]).map((c,i)=>`#${i+1} ${c.purpose||""} · ${c.model} · ${c.called_at}\n${c.raw_output}`).join("\n\n")||"（没有模型调用）"}
+async function publish(){const d=S.draft;if(!d)return;$("publish").disabled=true;
+  const r=await api("POST","/ops/api/publish",{draft_id:d.draft_id});
+  if(r.status!==200){toast((r.body&&r.body.message)||"生效失败");$("publish").disabled=false;return}
+  d.published_version=r.body.version;renderDraft();toast(r.body.mode==="updated_in_place"?`已生效 v${r.body.version}：进行中修改，已发放与用户记录全部保留`:`已生效 v${r.body.version}：新活动上线`);refresh()}
+async function applyJson(){let cfg;try{cfg=JSON.parse($("json").value)}catch(e){$("jsonMsg").textContent="JSON 格式错误："+e.message;return}
+  const r=await api("POST","/ops/api/edit",{draft_id:S.draft.draft_id,config:cfg});if(r.status===200){S.draft=r.body;renderDraft();toast(r.body.check.errors.length?"校验未通过，已拦截":"校验通过")}}
+
+const dryrun = {draftId:null, config:null, resultConfig:null, defaultDraws:null, busy:false, hasUnappliedEdits:false};
+const dryNumber = new Intl.NumberFormat("zh-CN", {maximumFractionDigits:8});
+const dryPercent = new Intl.NumberFormat("zh-CN", {style:"percent", maximumFractionDigits:2});
+const dryColors = ["#6B4A35", "#1E7D4F", "#8A5A00", "#3D5AFE", "#B3261E"];
+
+function setDryrunDraft(draft) {
+  if (dryrun.draftId !== draft.draft_id) {
+    Object.assign(dryrun, {draftId:draft.draft_id, resultConfig:null, defaultDraws:null, busy:false});
+    $("dryrunResult").hidden = true;
+  }
+  $("dryrunCard").hidden = !draft.config || !!draft.published_version;
+  updateDryrunConfig(draft.config);
+}
+
+function updateDryrunConfig(config, hasUnappliedEdits = false) {
+  dryrun.config = config;
+  dryrun.hasUnappliedEdits = hasUnappliedEdits;
+  const daily = config?.limits?.reset_period === "daily";
+  const draws = $("dryrunDraws");
+  const configuredDraws = config?.per_user_draws ?? config?.limits?.per_user_draws;
+  if (Number.isInteger(configuredDraws)) {
+    const nextDefault = Math.max(1, Math.min(20, configuredDraws));
+    if (dryrun.defaultDraws === null || +draws.value === dryrun.defaultDraws) draws.value = nextDefault;
+    dryrun.defaultDraws = nextDefault;
+  }
+  $("dryrunDaily").hidden = !daily;
+  $("dryrunDrawsLabel").textContent = daily ? "每人每天尝试次数" : "每人尝试次数";
+  $("dryrunEditHint").hidden = !hasUnappliedEdits;
+  $("dryrunStale").hidden = dryrun.resultConfig === null || dryrun.resultConfig === JSON.stringify(config);
+  $("dryrunError").hidden = true;
+  updateDryrunButton();
+}
+
+function updateDryrunButton() {
+  const button = $("dryrunGo");
+  button.disabled = dryrun.busy || !dryrun.config || dryrun.hasUnappliedEdits;
+  button.textContent = dryrun.busy ? "预演中…" : "开始预演";
+}
+
+function dryrunDate(timeZone, options) {
+  return new Intl.DateTimeFormat("zh-CN", {timeZone, ...options});
+}
+
+function plotDryrun(curve, tiers, timeZone) {
+  const date = dryrunDate(timeZone, {month:"short", day:"numeric"});
+  const timeline = date.format(new Date(curve.t[0])) === date.format(new Date(curve.t.at(-1)))
+    ? dryrunDate(timeZone, {month:"short", day:"numeric", hour:"2-digit", minute:"2-digit", hourCycle:"h23"})
+    : date;
+  const chartX = pct => 39 + pct * 309;
+  const chartY = ratio => 116 - ratio * 100;
+  const grid = [0, 0.5, 1].map(ratio => {
+    const y = chartY(ratio);
+    return '<line x1="39" x2="348" y1="' + y + '" y2="' + y + '" stroke="var(--line)"/>'
+      + '<text x="35" y="' + (y+4) + '" text-anchor="end">' + dryPercent.format(ratio) + '</text>';
+  });
+  const lines = [];
+  const sellouts = [];
+  for (const tier of tiers) {
+    const values = curve.remaining[tier.prize_id];
+    const points = values.map((left, i) => [i / (values.length - 1), tier.stock_total ? left / tier.stock_total : 0]);
+    if (tier.sold_out_at_pct !== null) {
+      const pct = tier.sold_out_at_pct;
+      points.splice(Math.ceil(pct * (values.length - 1)), 0, [pct, 0]);
+      sellouts.push({x:chartX(pct), date:date.format(new Date(tier.sold_out_at)), tier});
+    }
+    const coords = points.map(([x, y]) => chartX(x) + "," + chartY(y)).join(" ");
+    lines.push('<polyline points="' + coords + '" fill="none" stroke="' + tier.color + '" stroke-width="2.5"/>');
+  }
+  const lanes = [];
+  const marks = sellouts.sort((a, b) => a.x - b.x).map(({x, date, tier}) => {
+    const labelX = Math.max(35, Math.min(325, x));
+    const free = lanes.findIndex(right => right + 56 <= labelX);
+    const lane = free === -1 ? lanes.length : free;
+    lanes[lane] = labelX;
+    const y = 132 + 14 * lane;
+    return '<circle cx="' + x + '" cy="116" r="3.5" fill="' + tier.color + '"><title>'
+      + esc(tier.name + " · " + date) + '</title></circle>'
+      + '<text x="' + labelX + '" y="' + y + '" text-anchor="middle"><tspan fill="' + tier.color + '">●</tspan> '
+      + esc(date) + '</text>';
+  });
+  const axisY = 136 + 14 * lanes.length;
+  const ticks = [0, 0.5, 1].map((pct, i) => {
+    const stamp = curve.t[Math.round(pct * (curve.t.length - 1))];
+    const anchor = ["start", "middle", "end"][i];
+    return '<text x="' + chartX(pct) + '" y="' + axisY + '" text-anchor="' + anchor + '">'
+      + esc(timeline.format(new Date(stamp))) + '</text>';
+  });
+  const plotW = $("dryrunPlot").clientWidth || ($("dryrunCard").clientWidth - 32) || 360, fontSize = Math.min(11, 12.5 * 360 / plotW).toFixed(2);  // 图随宽度缩放时，字保持约 12px
+  $("dryrunPlot").innerHTML = '<svg viewBox="0 0 360 ' + (axisY + 7) + '" role="img" aria-label="各档奖品剩余库存比例随活动时间变化" font-size="' + fontSize + '" fill="var(--mute)">'
+    + grid.join("") + lines.join("") + marks.join("") + ticks.join("") + '</svg>';
+  $("dryrunLegend").innerHTML = tiers.map(tier => '<li><i style="background:' + tier.color + '"></i><span>'
+    + esc(tier.name) + '</span></li>').join("");
+}
+
+function renderDryrun(result, config) {
+  const formatCost = (currency, amount) => currency + " " + dryNumber.format(amount);
+  const costs = Object.entries(result.cost_by_currency).map(([currency, amount]) => formatCost(currency, amount));
+  const stats = [
+    ["实际中奖率", dryPercent.format(result.totals.actual_win_rate), "标称 " + dryPercent.format(result.totals.nominal_win_rate)],
+    ["发出奖品总数", dryNumber.format(result.totals.wins), ""],
+    ["预计成本", costs.join(" · ") || "—", ""],
+    ["积分发放", dryNumber.format(result.points_issued), ""],
+  ];
+  $("dryrunMetrics").innerHTML = stats.map(([label, value, hint]) => '<div><small>' + label
+    + '</small><span class="big">' + esc(value) + '</span><small>' + hint + '</small></div>').join("");
+
+  const timeZone = config.time_window.timezone;
+  const dateTime = dryrunDate(timeZone, {year:"numeric", month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit", hourCycle:"h23"});
+  const tiers = result.tiers.map((tier, i) => {
+    const item = config.tiers[i];
+    const color = item.display?.color;
+    return {...tier, name:item.i18n?.zh?.name || rw(item.reward),
+      color:/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color) ? color : dryColors[i % dryColors.length]};
+  });
+  plotDryrun(result.curve, tiers, timeZone);
+  $("dryrunTiers").innerHTML = tiers.map(tier => {
+    const sold = tier.sold_out_at ? dateTime.format(new Date(tier.sold_out_at))
+      : "未发完，剩 " + dryPercent.format(1 - tier.sell_through);
+    const cost = tier.cost ? formatCost(tier.cost.currency, tier.cost.amount) : "—";
+    return '<tr><td>' + esc(tier.name) + '</td><td class="n">' + dryNumber.format(tier.stock_total)
+      + '</td><td class="n">' + dryNumber.format(tier.issued) + '</td><td>' + esc(sold) + '</td><td>' + esc(cost) + '</td></tr>';
+  }).join("");
+  const levels = {high:"bad", medium:"warn", ok:"dry-neutral"};
+  $("dryrunWarnings").innerHTML = result.warnings.map(item => '<div class="banner ' + levels[item.level]
+    + '">' + esc(item.message) + '</div>').join("");
+  $("dryrunResult").hidden = false;
+}
+
+$("json").addEventListener("input", () => {
+  let config;
+  try {config = JSON.parse($("json").value);}
+  catch {config = null;}
+  const objectConfig = config && typeof config === "object" && !Array.isArray(config) ? config : null;
+  updateDryrunConfig(objectConfig, JSON.stringify(objectConfig) !== JSON.stringify(S.draft?.config));
+});
+$("dryrunForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("dryrunGo").disabled) return;
+  const {draftId, config} = dryrun;
+  const number = id => $(id).value === "" ? undefined : $(id).valueAsNumber;
+  const dailyReturn = number("dryrunReturn");
+  dryrun.busy = true;
+  $("dryrunError").hidden = true;
+  updateDryrunButton();
+  try {
+    const r = await api("POST", "/ops/api/dryrun", {config, participants:number("dryrunUsers"),
+      draws_per_user:number("dryrunDraws"), daily_return:dailyReturn === undefined ? undefined : dailyReturn / 100});
+    if (S.draft?.draft_id !== draftId) return;
+    if (r.status !== 200) {
+      const issue = r.body?.issues?.[0];
+      throw new Error(issue ? issue.message : "预演失败，请重试");
+    }
+    renderDryrun(r.body, config);
+    dryrun.resultConfig = JSON.stringify(config);
+    $("dryrunStale").hidden = dryrun.resultConfig === JSON.stringify(dryrun.config);
+  } catch (error) {
+    if (S.draft?.draft_id === draftId) {
+      $("dryrunError").textContent = error.message || "预演失败，请重试";
+      $("dryrunError").hidden = false;
+    }
+  } finally {
+    if (dryrun.draftId === draftId) {
+      dryrun.busy = false;
+      updateDryrunButton();
+    }
+  }
+});
+
+async function refresh(){const r=await api("GET","/ops/api/state");if(r.status!==200)return;const s=S.state=r.body;
+  $("aiChip").className="chip"+(s.ai_available?"":" off");$("aiTxt").textContent=s.ai_available?`AI：${s.model}`:"AI 未配置（发奖不受影响）";
+  $("liveChip").textContent=`当前生效：v${s.live_version??"—"}`;$("actId").textContent=s.live?s.live.activity_id:"";
+  $("sTotal").textContent=s.stats.total_draws.toLocaleString();$("sUsers").textContent=s.stats.unique_users.toLocaleString();
+  $("sTiers").innerHTML=s.stats.tiers.map(t=>`<tr><td><code>${esc(t.prize_id)}</code><div class="bar"><i style="width:${t.stock_total?t.issued/t.stock_total*100:0}%"></i></div></td><td class="n">${t.issued.toLocaleString()} / ${t.stock_total.toLocaleString()}</td></tr>`).join("");
+  $("liveSum").textContent=s.summary?s.summary.zh:"";
+  $("vers").innerHTML=s.versions.map((v,i)=>`<li class="${i===0?"live":""}"><b>v${v.version}</b><span>${esc(v.note)}<div class="meta">${esc(v.activity_id)} · ${esc(v.published_at)}${v.mode==="updated_in_place"?" · 进行中修改":""}</div></span>${i===0?'<span class="mini">生效中</span>':`<button class="btn ghost" type="button" data-rb="${v.version}">回滚</button>`}</li>`).join("")}
+async function rollback(v){if(S.busy)return;const r=await api("POST","/ops/api/rollback",{version:v});toast(r.status===200?`已回滚到 v${v}（新版本 v${r.body.version}），已发放数据保留`:((r.body&&r.body.message)||"回滚失败"));refresh()}
+async function userQ(){const u=$("uid").value.trim();if(!u)return;const r=await api("GET","/ops/api/user?user_id="+encodeURIComponent(u));const m=r.body||{};
+  $("uOut").innerHTML=m.user_id?`<b>${esc(m.user_id)}</b>：已参与 <b>${m.draws_total}</b> 次 · 中奖 <b>${m.wins}</b> 次 · 剩余 <b>${m.remaining_chances}</b> 次（按当前上限计算）<br>中奖记录：${esc((m.history||[]).filter(h=>h.prize_id).map(h=>h.prize_id).join("、")||"无")}`:"查无此用户"}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k)setMode(b.dataset.k);else if(b.parentElement&&b.parentElement.id==="examples"){$("text").value=b.textContent;$("text").focus()}
+  else if(b.dataset.rb)rollback(+b.dataset.rb);
+  else if(b.dataset.w){const r=await api("POST","/ops/api/window",{mode:b.dataset.w});toast(r.status===200?"已调整时间窗口（保留数据）":"失败");refresh()}
+  else if(b.dataset.f){await api("POST","/ops/api/fault",{mode:b.dataset.f,count:1});toast(b.dataset.f==="off"?"已关闭故障":b.dataset.f==="before"?"下一次参与将返回 503（不处理）":"下一次参与会处理但丢失响应：客户端重试可取回真实结果")}});
+$("go").onclick=go;$("publish").onclick=publish;$("discard").onclick=()=>{S.draft=null;$("draftCard").hidden=true};$("applyJson").onclick=applyJson;$("uq").onclick=userQ;
+$("sim").onclick=async()=>{$("sim").disabled=true;const r=await api("POST","/ops/api/simulate",{users:+$("simN").value,draws:+$("simD").value});$("sim").disabled=false;toast(r.status===200?`模拟完成：成功参与 ${r.body.ok_draws} 次`:"模拟失败");refresh()};
+$("exp").onclick=async()=>{const r=await api("GET","/ops/api/export_min");$("expOut").hidden=false;$("expOut").textContent=JSON.stringify(r.body,null,2)};
+$("text").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")go()});
+setMode("generate");refresh();setInterval(()=>{if(!S.busy)refresh()},4000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "task_id": "G02",
+  "input_text": "日本站双 12 做一个签到活动，连续签到 7 天后获得 1 次抽奖机会，奖品分两档：头奖是 1 元购指定商品（到手价 1 日元）共 50 份，二等奖是 500 积分共 1000 份，每人整场只能抽 1 次，活动从 12 月 6 日到 12 月 12 日，日语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "jp_checkin_20261206",
+    "source_prompt": "日本站双 12 做一个签到活动，连续签到 7 天后获得 1 次抽奖机会，奖品分两档：头奖是 1 元购指定商品（到手价 1 日元）共 50 份，二等奖是 500 积分共 1000 份，每人整场只能抽 1 次，活动从 12 月 6 日到 12 月 12 日，日语。",
+    "gameplay": "checkin",
+    "region": "JP",
+    "locales": [
+      "ja"
+    ],
+    "default_locale": "ja",
+    "time_window": {
+      "start": "2026-12-06T00:00:00+09:00",
+      "end": "2026-12-12T23:59:59+09:00",
+      "timezone": "Asia/Tokyo"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": 1,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_PRODUCT_1",
+        "probability": 0.019,
+        "stock_total": 50,
+        "reward": {
+          "type": "product",
+          "value": 1,
+          "currency": "JPY"
+        },
+        "i18n": {
+          "ja": {
+            "name": "注目アイテムをJPY 1で"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "活动价名额已为你保留，48 小时内在购物车结算即可。",
+          "en": "Your featured-item price is held in your cart for 48 hours.",
+          "ja": "対象商品の特別価格をカートで48時間お取り置きします。"
+        }
+      },
+      {
+        "prize_id": "T2_POINTS_500",
+        "probability": 0.381,
+        "stock_total": 1000,
+        "reward": {
+          "type": "points",
+          "value": 500
+        },
+        "i18n": {
+          "ja": {
+            "name": "500ポイント"
+          }
+        },
+        "display": {
+          "color": "#C2185B"
+        },
+        "usage": {
+          "zh": "积分会在 24 小时内到账，可在结账时抵扣。",
+          "en": "Points arrive in your account within 24 hours and can be used at checkout.",
+          "ja": "ポイントは24時間以内に付与され、お会計時にご利用いただけます。"
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "checkin_days_required": 7
+    },
+    "festival": "双 12",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "time_window.timezone",
+        "value": "Asia/Tokyo",
+        "reason": "需求没写城市或时区，按站点默认时区 Asia/Tokyo"
+      },
+      {
+        "path": "limits.per_user_wins",
+        "value": "1",
+        "reason": "需求没有说明中奖上限，默认整场最多中 1 次，控制奖品集中度"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.019 / 0.381",
+        "reason": "需求没有给中奖率，按各档库存占比分配，整体中奖率约 40%，各档预计在约 2625 次参与后同步发完"
+      }
+    ],
+    "copy": {
+      "ja": {
+        "title": "ラッキールック",
+        "subtitle": "タグを引いて、コーデを組んで、友だちに投票してもらおう",
+        "cta": "タグを引く",
+        "share_text": "ラッキールックでコーデ対決。あなたの推しルックに投票してね",
+        "rules": "開催期間：2026-12-06 00:00 ～ 2026-12-12 23:59（Asia/Tokyo）。\nお一人につきイベント全体で1回まで、当選はお一人につき最大1点まで。\nティア1：注目アイテムをJPY 1で — 合計50点、1回あたり1.90%。\nティア2：500ポイント — 合計1000点、1回あたり38.10%。\nはずれ：60.00%。各ティアがなくなり次第、その結果は「はずれ」となります — 別のティアに振り替わることはありません。"
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "ja": {
+          "text": "今回はタグに何も入っていませんでした。ゆっくり見て回って、次のコーデも楽しんでいってね。"
+        }
+      }
+    },
+    "theme": {
+      "style": "fashion-editorial soft-minimal warm-neutral playful-tags",
+      "primary": "#B34A63",
+      "secondary": "#F0B7A4",
+      "background": "#FFF8F4",
+      "text": "#2B2320",
+      "rtl": false,
+      "motifs": [
+        "prize-tag",
+        "stitch-line",
+        "fabric-swatch",
+        "hanger"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G02.json"
+}

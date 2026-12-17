@@ -1,0 +1,27 @@
+{
+  "team": "一诺",
+  "checker_version": "O4-checker-1.3",
+  "service": {
+    "start_command": "python3 server.py --port 8000",
+    "start_notes": "在 src/ 目录下运行。Python 3.9+，只用标准库、无第三方依赖，数据库为 SQLite（自动创建 runtime/o4.sqlite3）。可选环境变量（只写变量名）：O4_LLM_API_KEY、O4_LLM_BASE_URL、O4_LLM_MODEL（一句话生成与 AI 点评；不设置时发奖与消费者页照常运行）；O4_RESET_TOKEN、O4_OPS_TOKEN（默认不启用）。详见 src/README.md。",
+    "base_url": "http://127.0.0.1:8000",
+    "implements_reset": true,
+    "reset_token_env": ""
+  },
+  "checker_report": "checker_report.json",
+  "deliverables": {
+    "report": "方案报告.pdf",
+    "video": "演示视频.mp4",
+    "ai_collab_log": "AI协作记录.md"
+  },
+  "ai_services": [
+    {
+      "name": "DeepSeek V4.1 Flash（阿里云百炼，deepseek-v4.1-flash-1017）",
+      "usage": "运营台一句话需求的槽位解析与一句话修改的字段操作、活动多语言文案生成、消费者页 AI 造型师点评；补全、校验与合法性判断全部由程序完成"
+    }
+  ],
+  "declarations": {
+    "no_secrets": true,
+    "no_checker_specific_logic": true
+  }
+}

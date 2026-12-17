@@ -1,0 +1,194 @@
+{
+  "task_id": "M04",
+  "input_text": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。",
+  "status": "reused",
+  "base_task": "G05",
+  "config": {
+    "schema_version": "o4-fittingroom-1",
+    "activity_id": "ie_wheel_20261201",
+    "source_prompt": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。",
+    "gameplay": "wheel",
+    "region": "IE",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-12-01T00:00:00+00:00",
+      "end": "2026-12-07T23:59:59+00:00",
+      "timezone": "Europe/Dublin"
+    },
+    "limits": {
+      "per_user_draws": 5,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_10",
+        "probability": 0.0667,
+        "stock_total": 300,
+        "reward": {
+          "type": "coupon",
+          "value": 10,
+          "currency": "EUR"
+        },
+        "i18n": {
+          "en": {
+            "name": "EUR 10 coupon"
+          }
+        },
+        "display": {
+          "color": "#C9A227"
+        },
+        "usage": {
+          "zh": "已放入你的券包，活动期间结账时自动可用。",
+          "en": "Added to your coupon wallet and applied at checkout during the event."
+        }
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "probability": 0.3333,
+        "stock_total": 1500,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping"
+          }
+        },
+        "display": {
+          "color": "#C2185B"
+        },
+        "usage": {
+          "zh": "免邮券已放入券包，下一单可用。",
+          "en": "A free-shipping voucher is in your wallet for your next order."
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "festival": "年末大促",
+    "style_request": null,
+    "assumptions": [
+      {
+        "path": "tiers[*].reward",
+        "value": "10 EUR 优惠券 / 免邮券",
+        "reason": "奖品内容按需求原文；需求没写哪档最高，档位先后由系统决定：按列出的顺序排（同类型面值从高到低）"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.0667 / 0.3333",
+        "reason": "需求没有给中奖率，按各档库存占比分配，整体中奖率约 40%，各档预计在约 4500 次参与后同步发完"
+      }
+    ],
+    "copy": {
+      "en": {
+        "title": "Lucky Look",
+        "subtitle": "Draw a tag, style an outfit, and let your friends pick the winning look.",
+        "cta": "Draw a tag",
+        "share_text": "Two looks, one vote — come cast yours.",
+        "rules": "Runs 2026-12-01 00:00 – 2026-12-07 23:59 (Europe/Dublin).\n5 tries per person for the whole event; no limit on prizes.\nTier 1: EUR 10 coupon — 300 in total, 6.67% per try.\nTier 2: Free shipping — 1500 in total, 33.33% per try.\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+      }
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "No tag this time — your look still deserves a spotlight. Pick a piece and share it with friends."
+        }
+      }
+    },
+    "theme": {
+      "style": "playful-editorial mid-year-clearance bright-minimal tag-driven",
+      "primary": "#E63E62",
+      "secondary": "#2EC4B6",
+      "background": "#FFF7F2",
+      "text": "#1F1B2E",
+      "rtl": false,
+      "motifs": [
+        "price-tag",
+        "clothes-hanger",
+        "fabric-swatch",
+        "stitch-line"
+      ]
+    },
+    "ai": {
+      "generated_by": "o4-fittingroom one-line config",
+      "model": "deepseek-v4.1-flash-1017",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window",
+        "gameplay_rules"
+      ],
+      "notes": "多语言文案由模型生成，正式使用前建议请母语同事审校"
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "outcome_decided_by": "server"
+    },
+    "based_on": "au_wheel_20260615"
+  },
+  "changes": [
+    {
+      "path": "activity_id",
+      "before": "au_wheel_20260615",
+      "after": "ie_wheel_20261201"
+    },
+    {
+      "path": "region",
+      "before": "AU",
+      "after": "IE"
+    },
+    {
+      "path": "time_window.start",
+      "before": "2026-06-15T00:00:00+10:00",
+      "after": "2026-12-01T00:00:00+00:00"
+    },
+    {
+      "path": "time_window.end",
+      "before": "2026-06-21T23:59:59+10:00",
+      "after": "2026-12-07T23:59:59+00:00"
+    },
+    {
+      "path": "time_window.timezone",
+      "before": "Australia/Sydney",
+      "after": "Europe/Dublin"
+    },
+    {
+      "path": "tiers[0].reward.currency",
+      "before": "AUD",
+      "after": "EUR"
+    },
+    {
+      "path": "tiers[0].i18n.en.name",
+      "before": "AUD 10 coupon",
+      "after": "EUR 10 coupon"
+    },
+    {
+      "path": "festival",
+      "before": "年中清仓",
+      "after": "年末大促"
+    },
+    {
+      "path": "assumptions[0].value",
+      "before": "10 AUD 优惠券 / 免邮券",
+      "after": "10 EUR 优惠券 / 免邮券"
+    },
+    {
+      "path": "copy.en.rules",
+      "before": "Runs 2026-06-15 00:00 – 2026-06-21 23:59 (Australia/Sydney).\n5 tries per person for the whole event; no limit on prizes.\nTier 1: AUD 10 coupon — 300 in total, 6.67% per try.\nTier 2: Free shipping — 1500 in total, 33.33% per try.\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.",
+      "after": "Runs 2026-12-01 00:00 – 2026-12-07 23:59 (Europe/Dublin).\n5 tries per person for the whole event; no limit on prizes.\nTier 1: EUR 10 coupon — 300 in total, 6.67% per try.\nTier 2: Free shipping — 1500 in total, 33.33% per try.\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier."
+    },
+    {
+      "path": "based_on",
+      "before": null,
+      "after": "au_wheel_20260615"
+    }
+  ],
+  "manual_edits": [],
+  "log_ref": "ai_log/M04.json"
+}

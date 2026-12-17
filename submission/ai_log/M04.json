@@ -1,0 +1,29 @@
+{
+  "task_id": "M04",
+  "input_text": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:16:36+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"intent\": \"reuse\",\n  \"set\": [],\n  \"add\": [],\n  \"target_site\": \"IE\",\n  \"currency\": \"EUR\",\n  \"locales\": null,\n  \"start_date\": \"2026-12-01\",\n  \"end_date\": \"2026-12-07\",\n  \"timezone\": \"Europe/Dublin\",\n  \"festival\": \"年末大促\",\n  \"copy_request\": null,\n  \"problems\": [],\n  \"questions\": []\n}",
+      "purpose": "modify"
+    },
+    {
+      "called_at": "2026-12-08T21:16:42+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"Your lucky look starts here\",\n      \"subtitle\": \"Reveal a tag, style a look from the pieces on offer, then let friends vote for their favourite.\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"Come play Lucky Look with me — reveal a tag and style your outfit, then vote on mine.\",\n      \"rules\": \"Runs 2026-12-01 00:00 – 2026-12-07 23:59 (Europe/Dublin).\\n5 tries per person for the whole event; no limit on prizes.\\nTier 1: EUR 10 coupon — 300 in total, 6.67% per try.\\nTier 2: Free shipping — 1500 in total, 33.33% per try.\\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No tag this time — thanks for playing, and your outfit picks are still worth a vote.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_10\": {\n      \"en\": \"EUR 10 coupon\"\n    },\n    \"T2_FREESHIP\": {\n      \"en\": \"Free shipping\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"editorial-minimal playful-tag-shapes soft-gradient warm-neutral\",\n    \"primary\": \"#B03A5B\",\n    \"secondary\": \"#F2C879\",\n    \"background\": \"#FFF7F2\",\n    \"text\": \"#2B2430\",\n    \"motifs\": [\n      \"prize-tag outlines\",\n      \"fabric swatches\",\n      \"confetti dots\",\n      \"soft sparkle\",\n      \"stitched borders\"\n    ]\n  }\n}",
+      "purpose": "copy"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": [
+      "最小改动：原文案中不受这次修改影响的 4 项原样保留（copy.en.title、copy.en.subtitle、copy.en.share_text、no_prize.en）"
+    ]
+  },
+  "system_status": "reused",
+  "output_file": "eval_outputs/M04.json",
+  "output_sha256": "9c134555ff0306ffc7d110d5d4c2b9d1a2df1b2cd26d5c4329e622d6d9d9628f"
+}

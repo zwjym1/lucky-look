@@ -1,0 +1,27 @@
+{
+  "task_id": "G02",
+  "input_text": "日本站双 12 做一个签到活动，连续签到 7 天后获得 1 次抽奖机会，奖品分两档：头奖是 1 元购指定商品（到手价 1 日元）共 50 份，二等奖是 500 积分共 1000 份，每人整场只能抽 1 次，活动从 12 月 6 日到 12 月 12 日，日语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:14:56+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"JP\"],\"festival\":\"双 12\",\"gameplay\":\"checkin\",\"locales\":[\"ja\"],\"default_locale\":null,\"start_date\":\"2026-12-06\",\"end_date\":\"2026-12-12\",\"start_time\":null,\"end_time\":null,\"timezone\":null,\"per_user_draws\":1,\"reset_period\":\"none\",\"per_user_wins\":null,\"tier_count\":2,\"tiers_order\":\"explicit\",\"tiers\":[{\"type\":\"product\",\"value\":1,\"currency\":\"JPY\",\"stock\":50,\"probability\":null,\"text\":\"头奖是 1 元购指定商品（到手价 1 日元）共 50 份\"},{\"type\":\"points\",\"value\":500,\"currency\":null,\"stock\":1000,\"probability\":null,\"text\":\"二等奖是 500 积分共 1000 份\"}],\"gameplay_rules\":{\"checkin_days_required\":7},\"custom_rules\":{},\"style\":null,\"problems\":[],\"questions\":[]}",
+      "purpose": "parse"
+    },
+    {
+      "called_at": "2026-12-08T21:15:00+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"ja\": {\n      \"title\": \"ラッキールック\",\n      \"subtitle\": \"タグを引いて、コーデを組んで、友だちに投票してもらおう\",\n      \"cta\": \"タグを引く\",\n      \"share_text\": \"ラッキールックでコーデ対決。あなたの推しルックに投票してね\",\n      \"rules\": \"開催期間：2026-12-06 00:00 ～ 2026-12-12 23:59（Asia/Tokyo）。\\nお一人につきイベント全体で1回まで、当選はお一人につき最大1点まで。\\nティア1：注目アイテムをJPY 1で — 合計50点、1回あたり1.90%。\\nティア2：500ポイント — 合計1000点、1回あたり38.10%。\\nはずれ：60.00%。各ティアがなくなり次第、その結果は「はずれ」となります — 別のティアに振り替わることはありません。\"\n    }\n  },\n  \"no_prize\": {\n    \"ja\": \"今回はタグに何も入っていませんでした。ゆっくり見て回って、次のコーデも楽しんでいってね。\"\n  },\n  \"tier_names\": {\n    \"T1_PRODUCT_1\": {\n      \"ja\": \"注目アイテムをJPY 1で\"\n    },\n    \"T2_POINTS_500\": {\n      \"ja\": \"500ポイント\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"fashion-editorial soft-minimal warm-neutral playful-tags\",\n    \"primary\": \"#B34A63\",\n    \"secondary\": \"#F0B7A4\",\n    \"background\": \"#FFF8F4\",\n    \"text\": \"#2B2320\",\n    \"motifs\": [\"prize-tag\", \"stitch-line\", \"fabric-swatch\", \"hanger\", \"rounded-corner-tile\"]\n  }\n}",
+      "purpose": "copy"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "generated",
+  "output_file": "eval_outputs/G02.json",
+  "output_sha256": "4254e3ef4bdf922880aba6a8ae062527d171f12e29707ab54875c00713ce9b21"
+}

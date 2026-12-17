@@ -1,0 +1,27 @@
+{
+  "task_id": "G05",
+  "input_text": "澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:15:26+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\"sites\":[\"AU\"],\"festival\":\"年中清仓\",\"gameplay\":\"wheel\",\"locales\":[\"en\"],\"default_locale\":null,\"start_date\":\"2026-06-15\",\"end_date\":\"2026-06-21\",\"start_time\":null,\"end_time\":null,\"timezone\":\"Australia/Sydney\",\"per_user_draws\":5,\"reset_period\":\"none\",\"per_user_wins\":\"unlimited\",\"tier_count\":2,\"tiers_order\":\"listed\",\"tiers\":[{\"type\":\"coupon\",\"value\":10,\"currency\":\"AUD\",\"stock\":300,\"probability\":null,\"text\":\"10 澳元券 300 张\"},{\"type\":\"free_shipping\",\"value\":1,\"currency\":null,\"stock\":1500,\"probability\":null,\"text\":\"免邮 1500 张\"}],\"gameplay_rules\":{},\"custom_rules\":{},\"style\":null,\"problems\":[],\"questions\":[]}",
+      "purpose": "parse"
+    },
+    {
+      "called_at": "2026-12-08T21:15:29+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"copy\": {\n    \"en\": {\n      \"title\": \"Lucky Look\",\n      \"subtitle\": \"Draw a tag, style an outfit, and let your friends pick the winning look.\",\n      \"cta\": \"Draw a tag\",\n      \"share_text\": \"Two looks, one vote — come cast yours.\",\n      \"rules\": \"Runs 2026-06-15 00:00 – 2026-06-21 23:59 (Australia/Sydney).\\n5 tries per person for the whole event; no limit on prizes.\\nTier 1: AUD 10 coupon — 300 in total, 6.67% per try.\\nTier 2: Free shipping — 1500 in total, 33.33% per try.\\nNo prize: 60.00%. If a tier runs out, that result becomes 'no prize' — it never shifts to another tier.\"\n    }\n  },\n  \"no_prize\": {\n    \"en\": \"No tag this time — your look still deserves a spotlight. Pick a piece and share it with friends.\"\n  },\n  \"tier_names\": {\n    \"T1_COUPON_10\": {\n      \"en\": \"AUD 10 coupon\"\n    },\n    \"T2_FREESHIP\": {\n      \"en\": \"Free shipping\"\n    }\n  },\n  \"theme\": {\n    \"style\": \"playful-editorial mid-year-clearance bright-minimal tag-driven\",\n    \"primary\": \"#E63E62\",\n    \"secondary\": \"#2EC4B6\",\n    \"background\": \"#FFF7F2\",\n    \"text\": \"#1F1B2E\",\n    \"motifs\": [\n      \"price-tag\",\n      \"clothes-hanger\",\n      \"fabric-swatch\",\n      \"stitch-line\",\n      \"soft-sparkle\"\n    ]\n  }\n}",
+      "purpose": "copy"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "generated",
+  "output_file": "eval_outputs/G05.json",
+  "output_sha256": "a5e6b601941ee635f62626915bdbcfa2ae6e120044cb01fdc27b0b6fa9772429"
+}

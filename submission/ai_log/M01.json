@@ -1,0 +1,21 @@
+{
+  "task_id": "M01",
+  "input_text": "G01 的中东转盘头奖库存再追加 30 份，其他不变。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T21:16:09+08:00",
+      "model": "deepseek-v4.1-flash-1017",
+      "raw_output": "{\n  \"intent\": \"modify\",\n  \"set\": [],\n  \"add\": [\n    {\n      \"path\": \"tiers[0].stock_total\",\n      \"delta\": 30\n    }\n  ],\n  \"target_site\": null,\n  \"currency\": null,\n  \"locales\": null,\n  \"start_date\": null,\n  \"end_date\": null,\n  \"timezone\": null,\n  \"festival\": null,\n  \"copy_request\": null,\n  \"problems\": [],\n  \"questions\": []\n}",
+      "purpose": "modify"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "cross_checks": []
+  },
+  "system_status": "modified",
+  "output_file": "eval_outputs/M01.json",
+  "output_sha256": "19ce388fddf9b5b482a7057d839ecb700316ad56815b6beff6af8ec4c2b25b2b"
+}
